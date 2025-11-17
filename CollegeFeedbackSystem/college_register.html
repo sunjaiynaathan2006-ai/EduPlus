@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Registration - EduPlus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #e8f0ff, #f0f7ff); /* Light blue gradient */
+  color: #333;
+}
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      padding: 18px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 4px 20px rgba(30, 58, 138, 0.3);
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-section img {
+      height: 50px;
+      width: 50px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo-text h1 {
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-text .subtitle {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .separator {
+      color: rgba(255, 255, 255, 0.4);
+      font-weight: 300;
+    }
+
+    .get-started {
+      background: #fbbf24 !important;
+      color: #1e3a8a !important;
+      padding: 10px 20px !important;
+      border-radius: 10px;
+      margin-left: 12px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4);
+    }
+
+    .get-started:hover {
+      background: #f59e0b !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(251, 191, 36, 0.5);
+    }
+
+    .container {
+      width: 480px;
+      margin: 60px auto;
+      background: #ffffff;
+      padding: 45px;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(30, 58, 138, 0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #1e3a8a;
+      margin-bottom: 30px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      color: #475569;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      outline: none;
+      font-size: 15px;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+      background: #f8fafc;
+    }
+
+    input:focus, select:focus {
+      border-color: #3b82f6;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+
+    select {
+      cursor: pointer;
+      color: #64748b;
+    }
+
+    select option {
+      padding: 10px;
+    }
+
+    button {
+      width: 100%;
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: white;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .footer-text {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 25px;
+      color: #64748b;
+    }
+
+    .footer-text a {
+      color: #3b82f6;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .footer-text a:hover {
+      color: #1e3a8a;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 12px;
+      }
+
+      .container {
+        width: 90%;
+        margin: 30px auto;
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo-section">
+      <img src="logo.png" alt="EduPlus Logo">
+      <div class="logo-text">
+        <h1>EduPlus</h1>
+        <div class="subtitle">Feedback Management System</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="index.htm">Home</a><span class="separator"> | </span>
+      <a href="about_us.html">About Us</a><span class="separator"> | </span>
+      <a href="learn_more.html">Learn More</a><span class="separator"> | </span>
+      <a href="student_login.html">Student Login</a><span class="separator"> | </span>
+      <a href="college_login.html">College Login</a><span class="separator"> | </span>
+      <a href="college_register.html">Register College</a><span class="separator"> | </span>
+      <a href="student_feedback.html">Student Feedback</a><span class="separator"> | </span>
+      <a href="contact.html">Contact</a><span class="separator"> | </span>
+      <a href="get_started.html" class="get-started">Get Started</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>College Registration</h2>
+    <form id="collegeForm">
+      <div class="form-group">
+        <input type="text" name="college_name" placeholder="College Name" required>
+      </div>
+      
+      <div class="form-group">
+        <input type="email" name="college_email" placeholder="College Email" required>
+      </div>
+      
+      <div class="form-group">
+        <input type="text" name="college_code" placeholder="College Code" required>
+      </div>
+      
+      <div class="form-group">
+        <input type="password" name="password" placeholder="Create Password" required>
+      </div>
+      
+      <div class="form-group">
+        <select name="type" required>
+          <option value="">Select Type</option>
+          <option value="Engineering">Engineering</option>
+          <option value="Arts & Science">Arts & Science</option>
+          <option value="Medical">Medical</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      
+      <button type="submit">Register College</button>
+    </form>
+
+    <div class="footer-text">
+      Already registered? <a href="college_login.html">Login here</a>
+    </div>
+  </div>
+
+  <script>
+const url = "https://script.google.com/macros/s/AKfycbxL1nVKOtNdEm9sJzZ7PZEX8udUhg0P0LEJDOLsEfHgux7Q3qE-YFw1D-9_c_sBDp4Xsw/exec";
+
+// ✅ Prevent multiple submissions
+let isSubmitting = false;
+
+// ✅ Handle Form Submission safely
+document.getElementById("collegeForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  // prevent double-clicks
+  if (isSubmitting) {
+    alert("Please wait... submission already in progress!");
+    return;
+  }
+  isSubmitting = true;
+
+  const form = e.target;
+  const submitBtn = form.querySelector("button");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Registering...";
+
+  try {
+    const res = await fetch(url, { method: "POST", body: new FormData(form) });
+    const response = await res.text();
+
+    // Replace form content with a thank-you message
+    document.querySelector(".container").innerHTML = `
+      <div style="text-align:center; padding:40px 20px;">
+        <img src="logo.png" alt="EduPlus Logo" style="width:80px; height:80px; border-radius:16px; margin-bottom:20px;">
+        <h2 style="color:#1e3a8a; font-size:28px; margin-bottom:15px;">🎉 Thank You for Choosing <span style="color:#3b82f6;">EduPlus</span>!</h2>
+        <p style="font-size:16px; color:#475569; line-height:1.8; max-width:420px; margin:0 auto;">
+          Your college has been successfully registered in our system.<br>
+          We’re thrilled to have you onboard with the EduPlus community!<br><br>
+          Our team will verify your details shortly, and you’ll receive a confirmation email once your account is activated.
+        </p>
+        <p style="font-size:15px; color:#64748b; margin-top:18px;">
+          With EduPlus, managing student feedback and analytics becomes smarter, faster, and more transparent.
+        </p>
+        <div style="margin-top:30px;">
+          <a href="college_login.html" 
+             style="display:inline-block; background:linear-gradient(135deg,#1e3a8a,#3b82f6);
+                    color:white; padding:14px 30px; border-radius:10px; text-decoration:none;
+                    font-weight:600; box-shadow:0 6px 18px rgba(59,130,246,0.3); transition:all 0.3s ease;">
+            Go to Login
+          </a>
+        </div>
+        <p style="margin-top:30px; color:#94a3b8; font-size:14px;">
+          — Made with 💙 by <b>Sunjaiy and Team</b>
+        </p>
+      </div>
+    `;
+  } catch (error) {
+    console.error("Error!", error.message);
+    alert("❌ Error saving data. Please try again later.");
+  } finally {
+    isSubmitting = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Register College";
+  }
+});
+
+// ✅ (Optional) Dashboard loading if you need analytics
+async function loadDashboard() {
+  try {
+    const collegesRes = await fetch(`${url}?action=getAllColleges`);
+    const collegesData = await collegesRes.json();
+
+    const feedbackRes = await fetch(`${url}?action=getAllData`);
+    const feedbackData = await feedbackRes.json();
+
+    if (collegesData.success && feedbackData.success) {
+      document.getElementById("totalColleges").textContent = collegesData.data.length;
+      document.getElementById("totalFeedback").textContent = feedbackData.data.length;
+      document.getElementById("pendingApprovals").textContent = 
+        collegesData.data.filter(c => c.Status?.toLowerCase() === "pending").length;
+    }
+  } catch (err) {
+    console.error("Error loading dashboard:", err);
+  }
+}
+</script>
+
+</body>
+</html>

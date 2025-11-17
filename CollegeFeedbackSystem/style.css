@@ -1,0 +1,104 @@
+/* ====== EduPlus Premium Moving Quotes Bar ====== */
+.eduplus-quotes-bar {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  z-index: 10;
+  background: linear-gradient(90deg, #ff4d4d, #ffb347, #00c6ff, #8e2de2, #ff4d4d);
+  background-size: 400% 400%;
+  color: #fff;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  padding: 14px 0;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  border-top: 2px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.7);
+  animation: gradientShift 8s ease infinite, borderGlow 3s ease-in-out infinite;
+}
+
+/* Quotes text scroll track */
+.eduplus-quotes-bar .quotes-track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll-left 85s linear infinite;
+}
+
+/* Each quote style */
+.eduplus-quotes-bar .quotes-track span {
+  margin-right: 80px;
+  color: #fffef2;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Pause scrolling on hover */
+.eduplus-quotes-bar:hover .quotes-track {
+  animation-play-state: paused;
+}
+
+/* ====== Keyframes ====== */
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes borderGlow {
+  0%, 100% { box-shadow: 0 0 15px rgba(255, 255, 255, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(255, 255, 255, 0.8), inset 0 0 15px rgba(255, 255, 255, 0.4); }
+}
+
+
+.success-banner {
+  margin: 50px auto;
+  text-align: center;
+  background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+  border: 2px solid #3b82f6;
+  border-radius: 20px;
+  padding: 40px 20px;
+  max-width: 700px;
+  box-shadow: 0 6px 25px rgba(59, 130, 246, 0.2);
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.success-banner h2 {
+  font-size: 28px;
+  color: #1e3a8a;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.success-banner p {
+  font-size: 18px;
+  color: #334155;
+  margin: 6px 0;
+}
+
+.success-banner .tagline {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.emoji-header, .emoji-footer {
+  font-size: 26px;
+  margin: 10px 0;
+  letter-spacing: 8px;
+  animation: floatEmojis 6s linear infinite;
+}
+
+@keyframes fadeInUp {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes floatEmojis {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}

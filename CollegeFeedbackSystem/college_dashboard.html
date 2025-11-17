@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>College Dashboard - EduPlus</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* --- Layout & Theme (kept your style but tightened spacing / mobile) --- */
+    :root{
+      --brand:#002b5b;
+      --accent:#ffd369;
+      --muted:#777;
+      --bg:#f5f7fb;
+    }
+    *{box-sizing:border-box}
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: #222;
+      -webkit-font-smoothing:antialiased;
+    }
+    header {
+      background: var(--brand);
+      color: #fff;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:14px 20px;
+      gap:12px;
+      flex-wrap:wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    header .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    header img { height:42px; width:auto; }
+    header h1 { font-size:18px; margin:0; font-weight:600; letter-spacing:0.4px;}
+    nav { display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+    nav a { color:#fff; text-decoration:none; font-weight:500; opacity:0.95;}
+    nav a:hover { color:var(--accent); }
+    .logout-btn { background:#ff4d4d; border:none; color:#fff; padding:8px 14px; border-radius:8px; cursor:pointer; }
+    .logout-btn:hover{ background:#e63946; }
+
+    .dashboard {
+      max-width:1200px;
+      margin:28px auto;
+      padding:0 18px;
+    }
+
+    .cards {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:18px;
+    }
+    .card {
+      background:#fff;
+      border-radius:10px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.06);
+      padding:18px;
+      text-align:center;
+    }
+    .card h3 { margin:0; font-size:14px; color:#555; font-weight:600;}
+    .card h2 { margin:8px 0 0; font-size:28px; color:var(--brand);}
+
+    .section-title { margin-top:36px; margin-bottom:14px; font-size:20px; color:var(--brand); font-weight:600;}
+
+    .controls {
+      margin-bottom:14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .controls input, .controls select {
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #ccc;
+      min-width:140px;
+    }
+    .controls button {
+      padding:10px 14px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+    }
+    .controls .primary { background:var(--brand); color:white; }
+    .controls .muted { background:#777; color:white; }
+
+    table {
+      width:100%;
+      border-collapse:collapse;
+      background:#fff;
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:0 2px 6px rgba(0,0,0,0.06);
+      margin-bottom:12px;
+    }
+    thead th {
+      background:var(--brand);
+      color:#fff;
+      padding:12px;
+      font-weight:600;
+      text-align:center;
+      font-size:14px;
+    }
+    tbody td { padding:12px; text-align:center; border-bottom:1px solid #f0f0f0; font-size:13px; vertical-align:middle; word-break:break-word; }
+    tbody tr:hover { background:#f9fbff; }
+
+    .chart-container {
+      background:#fff;
+      border-radius:10px;
+      padding:14px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.06);
+      margin-top:12px;
+    }
+
+    footer { text-align:center; margin:34px 0 16px; color:var(--muted); font-size:13px; }
+
+    /* small loader */
+    .loader {
+      display:inline-block;
+      width:18px;
+      height:18px;
+      border:3px solid rgba(0,0,0,0.12);
+      border-top-color:var(--brand);
+      border-radius:50%;
+      animation:spin 1s linear infinite;
+      vertical-align:middle;
+      margin-left:8px;
+    }
+    @keyframes spin { to{ transform:rotate(360deg);} }
+
+    /* small responsive tweaks */
+    @media (max-width:640px){
+      header h1 { font-size:16px; }
+      .controls input, .controls select { min-width:110px; }
+      thead th, tbody td { font-size:12px; padding:10px; }
+      .card h2 { font-size:24px; }
+    }
+    /* visually-hidden for screen readers */
+    .sr-only { position:absolute; left:-10000px; top:auto; width:1px; height:1px; overflow:hidden;}
+    .message { text-align:center; padding:14px; color:#444; }
+.star {
+  color: #ffcc00;
+  font-size: 16px;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="EduPlus Logo"/>
+      <h1>EduPlus College Dashboard</h1>
+    </div>
+
+    <nav>
+      <a href="college_dashboard.html">Dashboard</a>
+      <a href="college_reports.html">Reports</a>
+      <a href="college_settings.html">Settings</a>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard" id="app">
+    <div class="cards" aria-live="polite">
+      <div class="card">
+        <h3>Total Feedback</h3>
+        <h2 id="totalFeedback">0</h2>
+      </div>
+      <div class="card">
+        <h3>Average Rating</h3>
+        <h2 id="avgRating">0.0</h2>
+      </div>
+      <div class="card">
+        <h3>Top Department</h3>
+        <h2 id="topDept">-</h2>
+      </div>
+    </div>
+
+    <h2 class="section-title">Recent Student Feedback</h2>
+
+    <div class="controls" role="region" aria-label="Filters">
+      <input id="filterRoll" type="text" placeholder="Search Roll No" aria-label="Search Roll Number">
+      <select id="filterDept" aria-label="Filter Department">
+        <option value="">All Departments</option>
+      </select>
+
+      <select id="filterYear" aria-label="Filter Year">
+        <option value="">All Years</option>
+      </select>
+
+      <select id="filterSection" aria-label="Filter Section">
+        <option value="">All Sections</option>
+      </select>
+
+      <button class="primary" onclick="applyFilters()">Filter</button>
+      <button class="muted" onclick="resetFilters()">Reset</button>
+
+      <div id="statusArea" style="margin-left:auto; font-size:13px; color:#444;">
+        <span id="statusText">Loading</span>
+        <span class="loader" id="mainLoader"></span>
+        <button class="primary" onclick="downloadCSV()">Download CSV</button>
+
+      </div>
+    </div>
+
+    <table id="feedbackTable" aria-describedby="statusText">
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Roll No</th>
+          <th>Department</th>
+          <th>Year</th>
+          <th>Section</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Feedback</th>
+          <th>Rating</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="9" style="text-align:center;">Loading feedback...</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="section-title">Feedback Analysis</h2>
+    <div class="chart-container" aria-hidden="false">
+      <canvas id="feedbackChart" height="120"></canvas>
+    </div>
+
+  </main>
+
+  <footer>© 2025 EduPlus | Empowering Colleges Through Feedback</footer>
+
+<script>
+/* ================== CONFIG ================== */
+/* Use the backend URL you provided */
+const BACKEND_URL = "https://script.google.com/macros/s/AKfycbzAOVKO_Uz0HaUw4-paz5S5mBpgUrfhSSmbUeitIlLI4su5azoql-SMidsdpjvm8MwCYg/exec";
+/* possible actions to try if getFeedback isn't available on the backend */
+const ACTION_TRY_ORDER = [
+  'getFeedback',   // your original expectation
+  'getAllData',    // older/alternate names
+  'getAllFeedback',// defensive
+  'getAllData'     // fallback repeated won't harm
+];
+
+/* global state */
+let GLOBAL = {
+  rawData: [],
+  feedbacks: [],
+  deptCounts: {},
+  chart: null
+};
+
+/* small helper: safe property getter with several alias names */
+function getField(obj, names) {
+  if (!obj) return undefined;
+  for (const n of names) {
+    if (obj.hasOwnProperty(n)) return obj[n];
+    const alt = Object.keys(obj).find(k => String(k).trim().toLowerCase() === String(n).trim().toLowerCase());
+    if (alt) return obj[alt];
+  }
+  return undefined;
+}
+
+/* sanitize strings for insertion into HTML */
+function esc(s) {
+  if (s === null || typeof s === 'undefined') return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* normalize a row into expected keys used by UI */
+function normalizeRow(r) {
+  return {
+    Student_Name: getField(r, ['Student_Name','Student Name','Name','studentname','student_name']) || '-',
+    Roll_No: getField(r, ['Roll_No','Roll No','RollNo','roll_no','roll']) || '-',
+    Branch: getField(r, ['Branch','Department','Dept','branch','department']) || '-',
+    Course_Year: getField(r, ['Course_Year','Year','year','course_year']) || '-',
+    Section: getField(r, ['Section','section']) || '-',
+    Date: getField(r, ['Date','date','Submitted_At','Created','created_at']) || '',
+    Time: getField(r, ['Time','time']) || '',
+    Feedbacks: getField(r, ['Feedbacks','Feedback','feedbacks','feedback']) || '-',
+    Rating: Number(getField(r, ['Rating','Star','rating','star']) || 0),
+    College_Code: getField(r, ['College_Code','College Code','college_code','collegeCode']) || '',
+    College_Name: getField(r, ['College_Name','College Name','college_name','collegeName']) || ''
+  };
+}
+
+/* parse date/time: supports combined ISO, or separate date & time strings */
+function parseDateTime(dateStr, timeStr) {
+  try {
+    if (!dateStr && !timeStr) return { dateText: '-', timeText: '-' };
+    // If dateStr looks like a serial date (Excel/Sheets), try to detect numbers -> treat as timestamp
+    if (typeof dateStr === 'number') {
+      const dt = new Date(Math.min(8640000000000000, dateStr));
+      return { dateText: dt.toLocaleDateString('en-IN'), timeText: dt.toLocaleTimeString('en-IN', {hour: '2-digit', minute:'2-digit'}) };
+    }
+
+    // Common: Date is like "2025-11-14" or "14-11-2025" or "11/14/2025"
+    // If dateStr already contains 'T' or time, try Date directly
+    let combined = String(dateStr || '').trim();
+    if (timeStr) combined += 'T' + String(timeStr).trim();
+
+    // Attempt parsing
+    let dt = new Date(combined);
+    if (isNaN(dt)) {
+      // try reversing dd-mm-yyyy to yyyy-mm-dd if needed
+      const parts = String(dateStr || '').split(/[-\/]/).map(p => p.trim());
+      if (parts.length === 3) {
+        // guess if first part is day (>=1 and <=31)
+        const [a,b,c] = parts;
+        if (a.length === 2 && c.length === 4) {
+          // dd-mm-yyyy -> yyyy-mm-dd
+          dt = new Date(`${c}-${b.padStart(2,'0')}-${a.padStart(2,'0')}T${timeStr || '00:00'}`);
+        }
+      }
+    }
+    if (isNaN(dt)) return { dateText: (dateStr ? esc(dateStr) : '-'), timeText: (timeStr ? esc(timeStr) : '-') };
+    return { dateText: dt.toLocaleDateString('en-IN'), timeText: dt.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}) };
+  } catch (e) {
+    return { dateText: (dateStr?esc(dateStr):'-'), timeText: (timeStr?esc(timeStr):'-') };
+  }
+}
+
+/* show status to user */
+function setStatus(text, busy=true) {
+  const statusText = document.getElementById('statusText');
+  const loader = document.getElementById('mainLoader');
+  if (statusText) statusText.textContent = text;
+  if (loader) loader.style.display = busy ? 'inline-block' : 'none';
+}
+
+/* MAIN: attempt to fetch feedback using multiple action names (resilient) */
+async function fetchFeedbackResilient() {
+  setStatus('Loading feedback...', true);
+  const collegeCode = (localStorage.getItem('collegeCode') || '').trim();
+  const collegeName = (localStorage.getItem('collegeName') || '').trim();
+
+  let response = null;
+  let json = null;
+  let tried = [];
+
+  for (const action of ACTION_TRY_ORDER) {
+    try {
+      tried.push(action);
+      const resp = await fetch(`${BACKEND_URL}?action=${encodeURIComponent(action)}`, { method: 'GET' , cache: 'no-cache' });
+      // if server responds 200 but invalid JSON, catch below
+      if (!resp.ok) {
+        // continue to next action if 404/500/etc
+        continue;
+      }
+      json = await resp.json().catch(()=>null);
+      if (json && (Array.isArray(json.data) || json.success || json.data)) {
+        response = json;
+        break;
+      }
+    } catch (err) {
+      // network error or JSON parse error -> try next action
+      console.warn('Action try failed', action, err);
+      continue;
+    }
+  }
+
+  if (!response) {
+    // if nothing works, show user-friendly error and exit
+    setStatus('Unable to load feedback (backend unreachable)', false);
+    const tbody = document.querySelector('#feedbackTable tbody');
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#b00;">Failed to load data. Tried: ${esc(tried.join(', '))}</td></tr>`;
+    return;
+  }
+
+  // some backends return { success:true, data: [...] } or raw array - handle both
+  let payload = response.data;
+  if (!payload && Array.isArray(response)) payload = response;
+  if (!payload && response.success && response.data) payload = response.data;
+  if (!payload) payload = [];
+
+  // store raw
+  GLOBAL.rawData = payload;
+
+  // filter to college if collegeCode or collegeName present
+  let filtered = payload.filter(r => {
+    const rc = (getField(r, ['College_Code','college_code','College Code','collegeCode']) || '').toString().trim();
+    const rn = (getField(r, ['College_Name','college_name','College Name','collegeName']) || '').toString().trim();
+    if (!collegeCode && !collegeName) return true;
+    if (collegeCode && rc && rc === collegeCode) return true;
+    if (collegeName && rn && rn === collegeName) return true;
+    // some records may not have code; fallback: allow if collegeName substring matches
+    if (collegeName && rn && rn.toLowerCase().includes(collegeName.toLowerCase())) return true;
+    return false;
+  });
+
+  // if filtered empty but payload not empty, use payload (safer)
+  const feedbacks = (filtered.length ? filtered : payload).map(normalizeRow);
+
+  GLOBAL.feedbacks = feedbacks;
+
+  // compute dept counts
+  const deptCounts = {};
+  feedbacks.forEach(f => {
+    const d = f.Branch || 'Unknown';
+    deptCounts[d] = (deptCounts[d] || 0) + 1;
+  });
+  GLOBAL.deptCounts = deptCounts;
+
+  renderSummary(feedbacks, deptCounts);
+  populateDropdowns(feedbacks);
+  renderTable(feedbacks);
+  renderChart(deptCounts);
+
+  setStatus('Loaded', false);
+}
+
+/* render top cards */
+function renderSummary(rows, deptCounts) {
+  const total = rows.length;
+  document.getElementById('totalFeedback').textContent = total;
+  const ratings = rows.map(r => Number(r.Rating || 0)).filter(n => !isNaN(n));
+  const avg = ratings.length ? (ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(1) : '0.0';
+  document.getElementById('avgRating').textContent = avg;
+
+  const topDept = Object.keys(deptCounts).length ? Object.keys(deptCounts).sort((a,b)=>deptCounts[b]-deptCounts[a])[0] : '-';
+  document.getElementById('topDept').textContent = topDept || '-';
+}
+
+/* populate dropdowns (unique values) */
+function populateDropdowns(rows) {
+  const deptSet = new Set();
+  const yearSet = new Set();
+  const sectionSet = new Set();
+
+  rows.forEach(r => {
+    if (r.Branch) deptSet.add(r.Branch);
+    if (r.Course_Year) yearSet.add(String(r.Course_Year));
+    if (r.Section) sectionSet.add(String(r.Section));
+  });
+
+  const dSel = document.getElementById('filterDept');
+  const ySel = document.getElementById('filterYear');
+  const sSel = document.getElementById('filterSection');
+
+  // reset keep default option
+  const keep = (el) => {
+    const old = el.querySelector('option[value=""]');
+    el.innerHTML = '';
+    if (old) el.appendChild(old);
+  };
+  keep(dSel); keep(ySel); keep(sSel);
+
+  Array.from(deptSet).sort().forEach(d => {
+    if (!d) return;
+    const opt = document.createElement('option'); opt.value = d; opt.textContent = d;
+    dSel.appendChild(opt);
+  });
+  Array.from(yearSet).sort().forEach(y => {
+    if (!y) return;
+    const opt = document.createElement('option'); opt.value = y; opt.textContent = y;
+    ySel.appendChild(opt);
+  });
+  Array.from(sectionSet).sort().forEach(s => {
+    if (!s) return;
+    const opt = document.createElement('option'); opt.value = s; opt.textContent = s;
+    sSel.appendChild(opt);
+  });
+}
+
+/* render table rows */
+function renderTable(rows) {
+  const tbody = document.querySelector('#feedbackTable tbody');
+  if (!rows || rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;">No feedback found</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = '';
+  // show last 8 feedbacks (recent) but ensure sorted by Date if possible
+  // convert to items with parsed date
+  const withDt = rows.map(r => {
+    // use Date and Time fields to compute a sortable date
+    let dt = null;
+    try {
+      const maybe = new Date((r.Date || '') + 'T' + (r.Time || ''));
+      if (!isNaN(maybe)) dt = maybe;
+      // fallback: if Date contains date-time
+      if (!dt) {
+        const alt = new Date(r.Date || r.Feedbacks || '');
+        if (!isNaN(alt)) dt = alt;
+      }
+    } catch(e){ dt = null; }
+    return { row: r, dt: dt || new Date(0) };
+  });
+  // sort by dt ascending then take last 8
+  withDt.sort((a,b)=>a.dt - b.dt);
+  const latest = withDt.slice(-8).reverse();
+
+  latest.forEach(item => {
+    const f = item.row;
+    const parsed = parseDateTime(f.Date, f.Time);
+    const ratingStars = f.Rating ? '⭐'.repeat(Math.max(0, Math.round(Number(f.Rating)))) : '-';
+    const tr = document.createElement('tr');
+    tr.setAttribute('data-roll', f.Roll_No || '');
+    tr.setAttribute('data-dept', f.Branch || '');
+    tr.setAttribute('data-year', f.Course_Year || '');
+    tr.setAttribute('data-section', f.Section || '');
+
+    tr.innerHTML = `
+      <td>${esc(f.Student_Name)}</td>
+      <td>${esc(f.Roll_No)}</td>
+      <td>${esc(f.Branch)}</td>
+      <td>${esc(f.Course_Year)}</td>
+      <td>${esc(f.Section)}</td>
+      <td>${esc(parsed.dateText)}</td>
+      <td>${esc(parsed.timeText)}</td>
+      <td style="text-align:left; max-width:320px; white-space:pre-wrap;">${esc(f.Feedbacks)}</td>
+      <td>${"★".repeat(f.Rating).split("").map(s=>`<span class='star'>${s}</span>`).join("")}</td>
+
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+/* render chart (bar) */
+function renderChart(deptCounts) {
+  const labels = Object.keys(deptCounts);
+  const data = Object.values(deptCounts);
+  const ctx = document.getElementById('feedbackChart').getContext('2d');
+
+  // destroy previous if exists
+  if (GLOBAL.chart) {
+    try { GLOBAL.chart.destroy(); } catch(e){/*ignore*/ }
+    GLOBAL.chart = null;
+  }
+
+  if (!labels.length) {
+    // clear canvas
+    ctx.clearRect(0,0,ctx.canvas.width, ctx.canvas.height);
+    return;
+  }
+
+  GLOBAL.chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Feedback Count',
+        data,
+        backgroundColor: labels.map((_,i)=>['#002b5b','#1e6091','#76c893','#ffd369'][i % 4]),
+        borderRadius: 6
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { precision:0 } } },
+      maintainAspectRatio: false
+    }
+  });
+}
+
+/* FILTERS: apply filter to table rows (client-side) */
+function applyFilters() {
+  const roll = document.getElementById("filterRoll").value.trim().toLowerCase();
+  const dept = document.getElementById("filterDept").value;
+  const year = document.getElementById("filterYear").value;
+  const section = document.getElementById("filterSection").value;
+
+  document.querySelectorAll("#feedbackTable tbody tr").forEach(row => {
+    const r_roll = (row.getAttribute("data-roll") || '').toLowerCase();
+    const r_dept = row.getAttribute("data-dept") || '';
+    const r_year = row.getAttribute("data-year") || '';
+    const r_sec = row.getAttribute("data-section") || '';
+
+    const match =
+      (roll === "" || r_roll.includes(roll)) &&
+      (dept === "" || dept === r_dept) &&
+      (year === "" || year === r_year) &&
+      (section === "" || section === r_sec);
+
+    row.style.display = match ? "" : "none";
+  });
+}
+
+/* reset filters */
+function resetFilters() {
+  document.getElementById("filterRoll").value = "";
+  document.getElementById("filterDept").value = "";
+  document.getElementById("filterYear").value = "";
+  document.getElementById("filterSection").value = "";
+  applyFilters();
+}
+
+/* simple logout */
+function logout() {
+  localStorage.removeItem('collegeCode');
+  localStorage.removeItem('collegeName');
+  window.location.href = "college_login.html";
+}
+
+/* init */
+(async function init() {
+  // Hide loader until fetch starts
+  document.getElementById('mainLoader').style.display = 'inline-block';
+  setStatus('Loading feedback...', true);
+  await fetchFeedbackResilient();
+  // attach listeners
+  document.getElementById('filterRoll').addEventListener('keyup', function(e){
+    if (e.key === 'Enter') applyFilters();
+  });
+})();
+function downloadCSV() {
+    const table = document.getElementById("feedbackTable");
+    let csv = [];
+
+    const rows = table.querySelectorAll("tr");
+
+    rows.forEach(row => {
+        const cols = row.querySelectorAll("th, td");
+
+        if (cols.length === 0) return;
+        if (row.innerText.includes("Loading feedback")) return;
+
+        let rowData = [];
+        cols.forEach(col => {
+            let text = col.innerText.replace(/"/g, '""');
+            rowData.push('"' + text + '"');
+        });
+
+        csv.push(rowData.join(","));
+    });
+
+    // UTF-8 BOM FIX (IMPORTANT)
+    const BOM = "\uFEFF";  
+
+    const csvFile = new Blob([BOM + csv.join("\n")], { type: "text/csv;charset=utf-8" });
+    const downloadLink = document.createElement("a");
+
+    downloadLink.download = "feedback_report.csv";
+    downloadLink.href = window.URL.createObjectURL(csvFile);
+    downloadLink.style.display = "none";
+
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+}
+
+</script>
+
+</body>
+</html>

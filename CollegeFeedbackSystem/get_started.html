@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="logo.png">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Started - EduPlus</title>
+  <link rel="icon" href="logo.png" type="image/png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #f6f9ff;
+      color: #002855;
+      overflow-x: hidden;
+    }
+
+    /* === Header Navbar === */
+    header {
+      background-color: #002b5c;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      border-bottom: 5px solid #ffb703;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header img {
+      width: 48px;
+      height: 48px;
+    }
+
+    header h1 {
+      color: #ffb703;
+      font-size: 24px;
+      margin: 0;
+    }
+
+    nav a {
+      margin-left: 22px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffb703;
+    }
+
+    .cta {
+      background: #ffb703;
+      color: #002b5c !important;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .cta:hover {
+      background: #ffd046;
+    }
+
+    /* === Hero Section === */
+    .hero {
+      text-align: center;
+      padding: 100px 30px;
+      background: linear-gradient(135deg, #002b5c, #014f86);
+      color: white;
+      border-bottom-left-radius: 100px;
+      border-bottom-right-radius: 100px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      color: #ffb703;
+      margin-bottom: 15px;
+      animation: fadeInDown 1s ease;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 750px;
+      margin: 0 auto;
+      color: #e3f2fd;
+      animation: fadeIn 1.3s ease;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* === Feature Section === */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      padding: 80px 60px;
+    }
+
+    .feature-card {
+      background: white;
+      width: 320px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 40, 85, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0, 40, 85, 0.3);
+    }
+
+    .feature-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 4px solid #ffb703;
+      transition: transform 0.4s ease;
+    }
+
+    .feature-card:hover .feature-img {
+      transform: scale(1.05);
+    }
+
+    .feature-card h3 {
+      color: #002b5c;
+      margin: 15px 0 10px;
+      font-size: 1.3rem;
+    }
+
+    .feature-card p {
+      color: #555;
+      padding: 0 20px 25px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* === CTA Section === */
+    .cta-section {
+      text-align: center;
+      padding: 80px 40px;
+      background: linear-gradient(to right, #ffb703, #ffd046);
+      color: #002b5c;
+      border-radius: 80px;
+      margin: 60px auto;
+      width: 85%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .cta-section h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .cta-section p {
+      font-size: 1rem;
+      margin-bottom: 25px;
+    }
+
+    .cta-section a {
+      text-decoration: none;
+      background: #002b5c;
+      color: #ffb703;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .cta-section a:hover {
+      background: #014f86;
+      color: #fff;
+    }
+
+    /* === Footer === */
+    footer {
+      background: #002b5c;
+      text-align: center;
+      padding: 25px;
+      color: #ddd;
+      font-size: 0.9rem;
+    }
+
+    footer span {
+      color: #ffb703;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+      nav {
+        margin-top: 10px;
+      }
+      .features {
+        padding: 40px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="EduPlus Logo" />
+      <h1>EduPlus</h1>
+    </div>
+    <nav>
+      <a href="index.htm">Home</a><span class="separator"> | </span>
+  <a href="about_us.html">About Us</a><span class="separator"> | </span>
+  <a href="learn_more.html">Learn More</a><span class="separator"> | </span>
+  <a href="student_login.html">Student Login</a><span class="separator"> | </span>
+  <a href="college_login.html">College Login</a><span class="separator"> | </span>
+  <a href="college_register.html">Register College</a><span class="separator"> | </span>
+  <a href="student_feedback.html">Student Feedback</a><span class="separator"> | </span>
+  <a href="contact.html">Contact</a><span class="separator"> | </span>
+  <a href="get_started.html" class="cta">Get Started</a>
+
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Begin Your EduPlus Journey</h2>
+    <p>Empowering colleges and students through smart feedback analytics and transparent communication.</p>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <img src="studentportal.png" alt="Student Portal" class="feature-img">
+      <h3>Student Portal</h3>
+      <p>Submit feedback effortlessly and share your learning experience. EduPlus ensures your voice makes a difference in your college’s growth.</p>
+    </div>
+
+    <div class="feature-card">
+      <img src="collegemanagement.png" alt="College Management" class="feature-img">
+      <h3>College Management</h3>
+      <p>Analyze, monitor, and act on student feedback insights. EduPlus helps your institution deliver academic excellence and engagement.</p>
+    </div>
+
+    <div class="feature-card">
+      <img src="analysis.png" alt="Smart Analytics" class="feature-img">
+      <h3>Smart Analytics</h3>
+      <p>Get advanced feedback analytics to identify strengths and areas for improvement with data-driven insights for better decisions.</p>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Ready to Experience EduPlus?</h2>
+    <p>Join the growing network of colleges and students transforming feedback into innovation.</p>
+    <a href="college_register.html">Register Your College</a>
+  </section>
+
+  <footer>
+    <p>© 2025 <span>EduPlus</span> — Feedback Management System | Designed with 💙 for Smarter Education</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Settings — EduPlus College</title>
+  <link rel="icon" href="logo.png" type="image/png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f5f7fb;--panel:#fff;--accent:#002b5b;--muted:#6b7280;--card-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);margin:0;color:#112}
+    .app{display:grid;grid-template-columns:250px 1fr;gap:20px;min-height:100vh}
+    .sidebar{background:var(--panel);padding:20px;border-radius:12px;margin:20px;box-shadow:var(--card-shadow)}
+    .brand{display:flex;gap:10px;align-items:center}
+    .brand img{width:44px;border-radius:8px}
+    .brand h2{margin:0;color:var(--accent)}
+    .nav{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+    .nav a{padding:10px 12px;border-radius:8px;color:#0b2340;text-decoration:none;font-weight:600}
+    .nav a.active{background:#eef6ff}
+    .content{padding:20px 30px}
+    header.top{display:flex;justify-content:space-between;align-items:center;margin:20px 20px 10px 0}
+    .top-right a{margin-left:8px}
+    .panel{background:var(--panel);padding:20px;border-radius:12px;box-shadow:var(--card-shadow)}
+    form{display:grid;gap:12px;max-width:700px}
+    label{font-size:13px;color:var(--muted)}
+    input[type="text"], input[type="email"], input[type="password"]{padding:10px;border-radius:8px;border:1px solid #e3eefb}
+    .row{display:flex;gap:12px}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+    .secondary{background:#f3f7fb;border:1px solid #e3eefb;color:var(--muted)}
+    .note{font-size:13px;color:var(--muted);margin-top:8px}
+    @media(max-width:900px){.app{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><img src="logo.png" alt="logo"><div><h2>EduPlus</h2><div style="font-size:12px;color:var(--muted)">College Panel</div></div></div>
+      <nav class="nav">
+  <a href="college_dashboard.html">Dashboard</a>
+  <a href="college_reports.html">Reports</a>
+  <a class="active" href="college_settings.html">Settings</a>
+  <a href="contact.html">Support</a>
+  <a href="college_dashboard.html">Home</a>
+  <a href="college_login.html" style="color:#c33;font-weight:700">Logout</a>
+</nav>
+
+    </aside>
+
+    <main class="content">
+      <header class="top">
+        <div><h1>Settings</h1><div style="color:var(--muted)">Update your college profile and password</div></div>
+        <div class="top-right">
+          <a href="college_dashboard.html" class="secondary">Home</a>
+          <a href="college_login.html" class="btn">Logout</a>
+        </div>
+      </header>
+
+      <section class="panel">
+        <form id="settingsForm">
+          <div class="row">
+            <div style="flex:1">
+              <label>College Code (readonly)</label>
+              <input type="text" id="collegeCode" readonly />
+            </div>
+            <div style="flex:1">
+              <label>Registered At</label>
+              <input type="text" id="registeredAt" readonly />
+            </div>
+          </div>
+
+          <label>College Name</label>
+          <input type="text" id="collegeName" required />
+
+          <label>Contact Email</label>
+          <input type="email" id="collegeEmail" required />
+
+          <label>New Password (leave blank to keep current)</label>
+          <input type="password" id="collegePassword" placeholder="Enter new password" />
+
+          <div style="display:flex;gap:10px;margin-top:8px">
+            <button type="submit" class="btn">Save changes</button>
+            <button type="button" id="requestHelp" class="secondary">Request Admin Help</button>
+          </div>
+
+          <div class="note">If automatic update fails (your Apps Script may not yet support updates), you can click "Request Admin Help" to send details to Super Admin for manual update.</div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+const scriptURL ="https://script.google.com/macros/s/AKfycbxL1nVKOtNdEm9sJzZ7PZEX8udUhg0P0LEJDOLsEfHgux7Q3qE-YFw1D-9_c_sBDp4Xsw/exec";
+
+  const collegeCodeLS = (localStorage.getItem('collegeCode')||'').trim();
+
+  // only run if elements exist
+  const collegeCodeEl = document.getElementById('collegeCode');
+  if (collegeCodeEl) collegeCodeEl.value = collegeCodeLS;
+
+  loadCollegeInfo();
+
+  async function loadCollegeInfo(){
+    try {
+      const res = await fetch(`${scriptURL}?action=getAllColleges`);
+      const j = await res.json();
+      if (!j || !j.success) throw new Error(j && j.message? j.message : 'Failed to load colleges');
+      const list = Array.isArray(j.data)? j.data : [];
+      const college = list.find(c=>{
+        if(!c) return false;
+        const cc = (c['College_Code']||c['college_code']||c['CollegeCode']||'').toString().trim().toLowerCase();
+        return collegeCodeLS && cc === collegeCodeLS.toLowerCase();
+      });
+      if (!college) {
+        document.getElementById('collegeName').value = localStorage.getItem('collegeName') || '';
+        document.getElementById('collegeEmail').value = '';
+        document.getElementById('registeredAt').value = '';
+        return;
+      }
+      document.getElementById('collegeName').value = college['College_Name'] || college['collegeName'] || '';
+      document.getElementById('collegeEmail').value = college['Email'] || college['email'] || '';
+      document.getElementById('registeredAt').value = college['Registered_At'] || college['registered_at'] || '';
+    } catch (err) {
+      console.error(err);
+      const nameEl = document.getElementById('collegeName');
+      if (nameEl) nameEl.value = localStorage.getItem('collegeName') || '';
+    }
+  }
+
+  // Attach submit handler safely
+  const settingsForm = document.getElementById('settingsForm');
+  if (settingsForm) {
+    settingsForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const code = (document.getElementById('collegeCode')||{}).value?.trim();
+      const name = (document.getElementById('collegeName')||{}).value?.trim();
+      const email = (document.getElementById('collegeEmail')||{}).value?.trim();
+      const password = (document.getElementById('collegePassword')||{}).value || '';
+
+      if (!code || !name || !email) return alert('Please fill required fields');
+
+      const form = new FormData();
+      form.append('action','updateCollegeDetails');
+      form.append('college_code', code);
+      form.append('college_name', name);
+      form.append('college_email', email);
+      if (password) form.append('password', password);
+
+      try {
+        const r = await fetch(scriptURL, { method:'POST', body: form });
+        const j = await r.json();
+        if (j && j.success) {
+          alert('Saved successfully');
+          localStorage.setItem('collegeName', name);
+          return;
+        } else {
+          throw new Error((j && j.message) || 'Update endpoint not available');
+        }
+      } catch (err) {
+        console.warn('Direct update failed — falling back to send request to admin:', err);
+        const confirmSend = confirm('Automatic update failed. Send update request to Super Admin (they will update manually)?');
+        if (!confirmSend) return;
+        const form2 = new FormData();
+        form2.append('action','collegeSettings');
+        form2.append('name', `Update request — ${code} (${name})`);
+        form2.append('email', email || '');
+        form2.append('subject', 'College details update request');
+        form2.append('message', `Please update college ${code} with name: ${name}, email: ${email}. New password: ${password ? '(provided)' : '(no change)'}`);
+        try {
+          const r2 = await fetch(scriptURL, { method:'POST', body: form2 });
+          const j2 = await r2.json();
+          if (j2 && j2.success) {
+            alert('Request sent to Super Admin. They will update shortly.');
+          } else {
+            alert('Failed to send request: ' + (j2 && j2.message ? j2.message : 'Unknown error'));
+          }
+        } catch (err2) {
+          alert('Failed to contact admin: ' + err2.message);
+        }
+      }
+    });
+  }
+
+  // Attach requestHelp click safely
+  const requestHelpBtn = document.getElementById('requestHelp');
+  if (requestHelpBtn) {
+    requestHelpBtn.addEventListener('click', ()=>{
+      const code = (document.getElementById('collegeCode')||{}).value?.trim();
+      const name = (document.getElementById('collegeName')||{}).value?.trim();
+      const email = (document.getElementById('collegeEmail')||{}).value?.trim();
+      const want = `Please update college ${code} → name: ${name}; email: ${email}`;
+      if (!confirm('Send this help request to Super Admin?')) return;
+      const f = new FormData();
+      f.append('action','collegeSettings');
+      f.append('name', `Update request — ${code} (${name})`);
+      f.append('email', email || '');
+      f.append('subject', 'Manual update request');
+      f.append('message', want);
+      fetch(scriptURL, { method:'POST', body: f }).then(r=>r.json()).then(j=>{
+        if (j && j.success) alert('Request sent to Super Admin');
+        else alert('Failed to send request');
+      }).catch(()=>alert('Failed to send request'));
+    });
+  }
+
+}); // end DOMContentLoaded
+</script>
+</body>
+</html>

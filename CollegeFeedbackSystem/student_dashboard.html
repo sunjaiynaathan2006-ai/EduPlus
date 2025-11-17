@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — EduPlus</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f2f5fc;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #003e7f;
+      color: white;
+      padding: 10px 20px;
+    }
+a
+    header img {
+      height: 40px;
+    }
+
+    header h1 {
+      font-size: 18px;
+      margin: 0;
+      flex-grow: 1;
+      text-align: center;
+    }
+
+    .logout-btn {
+      background-color: #ff4b5c;
+      border: none;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .logout-btn:hover {
+      background-color: #e63b4b;
+    }
+
+    main {
+      padding: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 15px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #003e7f;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f5ff;
+    }
+
+    .welcome {
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 30px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="EduPlus Logo">
+    <h1>Student Dashboard</h1>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </header>
+
+  <main>
+    <div class="welcome" id="welcomeText"></div>
+    <table id="feedbackTable">
+      <thead>
+        <tr>
+          <th>Student Name</th>
+          <th>Roll No</th>
+          <th>Feedback</th>
+          <th>Rating</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="feedbackBody">
+        <tr><td colspan="5" class="no-data">Loading feedback...</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+ <script>
+  const scriptURL = "https://script.google.com/macros/s/AKfycbxL1nVKOtNdEm9sJzZ7PZEX8udUhg0P0LEJDOLsEfHgux7Q3qE-YFw1D-9_c_sBDp4Xsw/exec";
+
+
+
+  function loadFeedback() {
+    const studentId = localStorage.getItem("studentId");
+    const studentEmail = localStorage.getItem("studentEmail");
+    const collegeCode = localStorage.getItem("collegeCode");  // ⭐ REQUIRED
+
+    if (!studentId || !collegeCode) {
+      alert("Login error! Missing student or college code.");
+      window.location.href = "student_login.html";
+      return;
+    }
+
+    document.getElementById("welcomeText").innerText = `Welcome, ${studentEmail}`;
+
+    fetch(`${scriptURL}?action=getStudentDashboard&student_id=${encodeURIComponent(studentId)}&college_code=${encodeURIComponent(collegeCode)}`)
+      .then(res => res.json())
+      .then(result => {
+        const tbody = document.getElementById("feedbackBody");
+        tbody.innerHTML = "";
+
+        const feedbacks = result.data?.recentFeedbacks || [];
+
+        if (!Array.isArray(feedbacks) || feedbacks.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="no-data">No feedback found.</td></tr>`;
+          return;
+        }
+
+        feedbacks.sort((a, b) => new Date(b.Date) - new Date(a.Date));
+
+        feedbacks.forEach(f => {
+          const row = `
+            <tr>
+              <td>${f.Student_Name || '-'}</td>
+              <td>${f.Roll_No || '-'}</td>
+              <td>${f.Feedbacks || f.Feedback || '-'}</td>
+              <td>${f.Rating || '-'}</td>
+              <td>${f.Date || '-'}</td>
+            </tr>`;
+          tbody.innerHTML += row;
+        });
+      })
+      .catch(err => {
+        console.error("Fetch error:", err);
+        document.getElementById("feedbackBody").innerHTML =
+          `<tr><td colspan="5" class="no-data">Error loading feedback.</td></tr>`;
+      });
+  }
+
+  function logout() {
+    localStorage.removeItem("studentId");
+    localStorage.removeItem("studentEmail");
+    localStorage.removeItem("collegeCode");
+    window.location.href = "student_login.html";
+  }
+
+  loadFeedback();
+</script>
+
+
+</body>
+</html>

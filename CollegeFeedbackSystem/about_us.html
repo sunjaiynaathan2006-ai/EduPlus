@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - EduPlus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #e8f0f7 100%);
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, #003d82 0%, #0056b3 50%, #003d82 100%);
+      color: white;
+      padding: 18px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 61, 130, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: slideInLeft 0.8s ease;
+    }
+
+    .logo-container img {
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .logo-container img:hover {
+      transform: rotate(5deg) scale(1.05);
+    }
+
+    .logo-container h1 {
+      color: #ffd700;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: slideInRight 0.8s ease;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 14px;
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: #ffd700;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    nav a:hover {
+      color: #ffd700;
+      transform: translateY(-2px);
+    }
+
+    nav a:hover::after {
+      width: 80%;
+    }
+
+    .separator {
+      color: rgba(255, 255, 255, 0.3);
+      font-weight: 300;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+      color: #003d82;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .cta:hover {
+      background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+    }
+
+    .cta::after {
+      display: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(135deg, rgba(0, 61, 130, 0.05) 0%, rgba(0, 86, 179, 0.1) 100%);
+      animation: fadeIn 1s ease;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      color: #003d82;
+      margin-bottom: 15px;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #555;
+      max-width: 700px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* Main Content Section */
+    section {
+      max-width: 1000px;
+      margin: 50px auto;
+      background: white;
+      border-radius: 20px;
+      padding: 50px;
+      box-shadow: 0 10px 40px rgba(0, 61, 130, 0.1);
+      animation: fadeInUp 1.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #003d82, #ffd700, #003d82);
+    }
+
+    .story-section {
+      margin-bottom: 30px;
+    }
+
+    .story-section p {
+      color: #444;
+      line-height: 1.9;
+      margin-bottom: 25px;
+      font-size: 17px;
+      text-align: justify;
+    }
+
+    .story-section p em {
+      color: #003d82;
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .story-section p strong {
+      color: #003d82;
+      font-weight: 600;
+    }
+
+    /* Feature Cards */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 50px;
+    }
+
+    .feature-card {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 2px solid transparent;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0, 61, 130, 0.2);
+      border-color: #ffd700;
+    }
+
+    .feature-icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+      color: #003d82;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .feature-card p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #003d82 0%, #0056b3 100%);
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      font-size: 15px;
+      margin-top: 60px;
+      box-shadow: 0 -4px 20px rgba(0, 61, 130, 0.2);
+    }
+
+    footer a {
+      color: #ffd700;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    footer a:hover {
+      color: #ffed4e;
+      text-decoration: underline;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 15px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      section {
+        padding: 30px 25px;
+        margin: 30px 20px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="EduPlus Logo">
+      <h1>EduPlus</h1>
+    </div>
+    <nav>
+      <a href="index.htm">Home</a><span class="separator"> | </span>
+      <a href="about_us.html">About Us</a><span class="separator"> | </span>
+      <a href="learn_more.html">Learn More</a><span class="separator"> | </span>
+      <a href="student_login.html">Student Login</a><span class="separator"> | </span>
+      <a href="college_login.html">College Login</a><span class="separator"> | </span>
+      <a href="college_register.html">Register College</a><span class="separator"> | </span>
+      <a href="student_feedback.html">Student Feedback</a><span class="separator"> | </span>
+      <a href="contact.html">Contact</a><span class="separator"> | </span>
+      <a href="get_started.html" class="cta">Get Started</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>About EduPlus</h1>
+    <p>Bridging the gap between students, educators, and institutions through meaningful feedback</p>
+  </div>
+
+  <section>
+    <div class="story-section">
+      <p>At EduPlus, our journey began with a simple question: <em>Why does genuine student feedback often go unheard?</em> It started in a small college lab, where a handful of passionate computer science students dreamed of making education more connected. They noticed that while students had powerful ideas to improve campus life, those thoughts rarely reached the people who could make a difference. Determined to change that, they started experimenting — sketching ideas, writing lines of code late into the night, and building what would soon become <strong>EduPlus</strong>.</p>
+
+      <p>What began as a class project soon grew into a mission — a mission to bridge the gap between students, teachers, and administration. <strong>EduPlus</strong> was born from the belief that true growth happens when every voice is heard and valued. The platform empowers institutions to collect, understand, and act upon feedback efficiently, creating a transparent loop of communication that drives improvement and trust.</p>
+
+      <p>Our logo — the interlinked blue and gold rings — represents unity and progress. The upward arrow within symbolizes ambition and growth. Every color, every design element, every feature of EduPlus carries a message of purpose: collaboration, clarity, and continuous learning. It's more than software — it's a philosophy that education should evolve with the people it serves.</p>
+
+      <p>EduPlus stands today as a symbol of open-source innovation and student-led creativity. It's powered by developers, educators, and dreamers who believe that technology can make education more human. Each feedback shared through EduPlus becomes a spark of change — transforming classrooms into communities that listen, learn, and grow together.</p>
+
+      <p>Our story doesn't end here. As EduPlus expands across institutions, our vision is to create a connected world of learning where feedback flows freely, ideas turn into action, and education never stops improving. Together, we are building not just a feedback system, but the future of academic collaboration. Welcome to <strong>EduPlus</strong> — where every voice matters.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Purpose-Driven</h3>
+        <p>Built by students who understand the importance of being heard</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>Connected</h3>
+        <p>Bridging communication between all stakeholders in education</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💡</div>
+        <h3>Innovative</h3>
+        <p>Turning feedback into actionable insights for continuous improvement</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 EduPlus | Developed by Sunjaiy Naathan & Team | 
+    <a href="mailto:sunjaiynaathan2006@gmail.com">Contact Us</a>
+  </footer>
+</body>
+</html>

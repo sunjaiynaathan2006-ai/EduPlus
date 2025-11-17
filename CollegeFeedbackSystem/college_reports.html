@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reports — EduPlus College</title>
+  <link rel="icon" href="logo.png" type="image/png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{
+      --bg:#f5f7fb; --panel:#fff; --accent:#002b5b; --muted:#6b7280;
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.08);
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);margin:0;color:#112}
+    .app {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height:100vh;
+      gap:24px;
+    }
+    /* SIDEBAR */
+    .sidebar{background:var(--panel);padding:20px;border-radius:12px;margin:20px;box-shadow:var(--card-shadow)}
+    .brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+    .brand img{width:44px;height:44px;border-radius:8px}
+    .brand h2{font-size:18px;margin:0;color:var(--accent)}
+    .nav{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+    .nav a{padding:10px 12px;border-radius:8px;color:#0b2340;text-decoration:none;font-weight:600}
+    .nav a.active{background:linear-gradient(90deg,#eaf3ff,#fff);box-shadow:inset 0 -1px 0 rgba(0,0,0,0.03)}
+    .nav a:hover{background:#eef6ff}
+    .small{font-size:13px;color:var(--muted);margin-top:18px}
+
+    /* TOP + CONTENT */
+    .content {
+      padding: 20px 30px;
+    }
+    header.top {
+      display:flex;justify-content:space-between;align-items:center;margin:20px 20px 10px 0;
+    }
+    .top-left{display:flex;align-items:center;gap:14px}
+    .top-left h1{font-size:20px;margin:0;color:var(--accent)}
+    .top-right{display:flex;gap:10px;align-items:center}
+    .home-link, .logout-btn {
+      text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;
+    }
+    .home-link{background:#fff;border:1px solid #e6eef7;color:var(--accent)}
+    .logout-btn{background:#ff4d4d;color:#fff}
+
+    /* Cards */
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:12px 0 24px}
+    .card{background:var(--panel);padding:18px;border-radius:12px;box-shadow:var(--card-shadow);text-align:center}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    .card h3{margin:10px 0 0;font-size:24px;color:var(--accent)}
+
+    /* Table */
+    .panel{background:var(--panel);padding:18px;border-radius:12px;box-shadow:var(--card-shadow)}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:12px 10px;border-bottom:1px solid #f0f2f7;text-align:left}
+    th{background:linear-gradient(90deg,var(--accent),#1b4b7a);color:#fff;font-weight:600}
+    tbody tr:hover{background:#fbfdff}
+    .actions button{background:#e53e3e;color:#fff;border:none;padding:8px 10px;border-radius:8px;cursor:pointer}
+    .filter-row{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+    .filter-row select, .filter-row input{padding:8px;border-radius:8px;border:1px solid #dbe7f5}
+    .download-btn{background:#002b5b;color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+
+    @media (max-width:900px){
+      .app{grid-template-columns:1fr; }
+      .sidebar{order:2}
+      header.top{margin-top:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="logo.png" alt="logo">
+        <div>
+          <h2>EduPlus</h2>
+          <div style="font-size:12px;color:var(--muted)">College Panel</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="college_dashboard.html">Dashboard</a>
+        <a class="active" href="college_reports.html">Reports</a>
+        <a href="college_settings.html">Settings</a>
+        <a href="contact.html">Support</a>
+        <a href="index.htm">Home</a>
+        <a href="college_login.html" style="color:#c33;font-weight:700">Logout</a>
+      </nav>
+
+      <div class="small">Logged in as: <span id="loggedCollege" style="font-weight:700"></span></div>
+    </aside>
+
+    <main class="content">
+      <header class="top">
+        <div class="top-left">
+          <h1>Reports — Feedback</h1>
+          <div style="margin-left:10px;color:var(--muted)">Overview of feedback submitted by your students</div>
+        </div>
+        <div class="top-right">
+          <a class="home-link" href="index.htm">Home</a>
+          <a class="logout-btn" href="college_login.html">Logout</a>
+        </div>
+      </header>
+
+      <section class="cards">
+        <div class="card">
+          <p>Total feedback</p>
+          <h3 id="totalFeedback">0</h3>
+        </div>
+        <div class="card">
+          <p>Average rating</p>
+          <h3 id="avgRating">0.0</h3>
+        </div>
+        <div class="card">
+          <p>Most active dept</p>
+          <h3 id="topDept">—</h3>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div class="filter-row">
+            <label style="font-weight:600;color:var(--muted)">Filter:</label>
+            <select id="filterDept"><option value="">All Departments</option></select>
+            <input id="searchText" placeholder="Search student or text..." />
+            <button id="applyFilter" class="download-btn">Apply</button>
+          </div>
+
+          <div>
+            <button id="downloadCsv" class="download-btn">Download CSV</button>
+          </div>
+        </div>
+
+        <div style="overflow:auto">
+          <table id="feedbackTable">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Department</th>
+                <th>Feedback</th>
+                <th>Rating</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="5" style="text-align:center;color:var(--muted)">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script>
+/*
+  college_reports.html
+  - Uses localStorage.collegeCode (set at login) to filter feedbacks
+  - Fetches feedbacks via Apps Script action=getAllData
+  - If feedback entries do not include college info, page shows a message and lists everything (best-effort)
+*/
+const scriptURL = "https://script.google.com/macros/s/AKfycbxL1nVKOtNdEm9sJzZ7PZEX8udUhg0P0LEJDOLsEfHgux7Q3qE-YFw1D-9_c_sBDp4Xsw/exec";
+
+
+const collegeCode = (localStorage.getItem('collegeCode') || '').trim();
+
+const collegeName = (localStorage.getItem('collegeName') || '').trim();
+
+if (collegeName) {
+  document.getElementById('loggedCollege').textContent = collegeName;
+} else {
+  document.getElementById('loggedCollege').textContent = collegeCode || 'Unknown';
+}
+
+let allFeedback = []; // full dataset
+let visible = []; // filtered
+
+async function loadFeedbacks(){
+  try {
+    const res = await fetch(`${scriptURL}?action=getAllData`);
+    const j = await res.json();
+    if (!j || !j.success) throw new Error(j && j.message ? j.message : 'Failed to load');
+    allFeedback = Array.isArray(j.data) ? j.data : [];
+    // Attempt to find college field names present
+    // Filter by collegeCode using many possible keys
+// --- Get normalized values
+const lowerCode = (collegeCode || '').trim().toLowerCase();
+const lowerName = (collegeName || '').trim().toLowerCase();
+
+// --- Debug log to confirm stored info
+console.log("Filtering feedbacks for:", { lowerCode, lowerName });
+
+// --- Filter rows belonging to this college
+visible = allFeedback.filter(row => {
+  const rowCode = String(row['College_Code'] || row['college_code'] || '').trim().toLowerCase();
+const rowName = String(row['College_Name'] || row['college_name'] || '').trim().toLowerCase();
+
+
+  return (
+    (lowerCode && rowCode === lowerCode) ||
+    (lowerName && rowName === lowerName)
+  );
+});
+
+// --- Fallback: if still empty, warn in console and show all
+if (visible.length === 0 && allFeedback.length > 0) {
+  console.warn("⚠ No exact match for college code or name — showing all feedback for debug");
+  visible = allFeedback.slice();
+}
+    // If filtering yielded 0 but dataset non-empty, maybe feedback sheet lacks college column — attempt best-effort: show rows that include a College_Name equal to localStorage.collegeName or show all and warn.
+    if (visible.length === 0 && allFeedback.length > 0) {
+      // try localStorage.collegeName
+      const cn = (localStorage.getItem('collegeName') || '').trim().toLowerCase();
+      if (cn) {
+        visible = allFeedback.filter(r => {
+          return (r['College_Name'] && String(r['College_Name']).toLowerCase() === cn)
+              || (r['collegeName'] && String(r['collegeName']).toLowerCase() === cn);
+        });
+      }
+    }
+    // Final fallback: if still empty, and dataset small, show all but display notice
+    if (visible.length === 0) visible = allFeedback.slice();
+
+    renderTable(visible);
+    renderStats(visible);
+    populateDepartmentFilter(visible);
+  } catch (err) {
+    console.error(err);
+    document.querySelector('#feedbackTable tbody').innerHTML = `<tr><td colspan="5" style="text-align:center;color:#b33">Error: ${err.message}</td></tr>`;
+  }
+}
+
+function renderTable(rows){
+  const tbody = document.querySelector('#feedbackTable tbody');
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted)">No feedback yet</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = '';
+  rows.forEach(r => {
+    // attempt to find fields robustly
+    const name = r['Student_Name'] || r['studentName'] || r['Name'] || r['name'] || '';
+    const dept = r['Branch'] || r['branch'] || r['Department'] || r['dept'] || '';
+    const feedback = r['Feedbacks'] || r['feedback'] || r['Feedback'] || r['feedbacks'] || '';
+    const rating = r['Rating'] || r['Star'] || r['rating'] || r['star'] || '';
+    const date = r['Date'] || r['Submitted_At'] || r['DateSubmitted'] || '';
+    const tr = document.createElement('tr');
+    // Format date for report table
+let formattedDate = date;
+if (date) {
+  const d = new Date(date);
+  if (!isNaN(d.getTime())) {
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const yyyy = d.getFullYear();
+    const hh = String(d.getHours()).padStart(2, '0');
+    const min = String(d.getMinutes()).padStart(2, '0');
+    formattedDate = `${dd}-${mm}-${yyyy} ${hh}:${min}`;
+  }
+}
+
+tr.innerHTML = `
+  <td>${escapeHtml(name)}</td>
+  <td>${escapeHtml(dept)}</td>
+  <td>${escapeHtml(feedback)}</td>
+  <td>${escapeHtml(rating)}</td>
+  <td>${escapeHtml(formattedDate)}</td>
+`;
+
+    tbody.appendChild(tr);
+  });
+}
+
+function renderStats(rows){
+  document.getElementById('totalFeedback').textContent = rows.length;
+  const ratings = rows.map(r => Number(r['Rating']||r['Star']||r['rating']||r['star']||0)).filter(n=>!isNaN(n));
+  const avg = ratings.length ? (ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(1) : '0.0';
+  document.getElementById('avgRating').textContent = avg;
+
+  const deptCounts = {};
+  rows.forEach(r=>{
+    const d = (r['Branch']||r['branch']||r['Department']||r['dept']||'Unknown').toString();
+    deptCounts[d] = (deptCounts[d]||0)+1;
+  });
+  const top = Object.keys(deptCounts).reduce((a,b)=>deptCounts[a]>deptCounts[b]?a:b,'-');
+  document.getElementById('topDept').textContent = top || '-';
+}
+
+function populateDepartmentFilter(rows){
+  const set = new Set();
+  rows.forEach(r=>{
+    const d = (r['Branch']||r['branch']||r['Department']||r['dept']||'Unknown').toString();
+    set.add(d);
+  });
+  const sel = document.getElementById('filterDept');
+  sel.innerHTML = '<option value="">All Departments</option>';
+  Array.from(set).sort().forEach(d => {
+    const opt = document.createElement('option'); opt.value = d; opt.textContent = d; sel.appendChild(opt);
+  });
+}
+
+/* Utilities */
+function escapeHtml(s){ if(s==null) return ''; return String(s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]); }
+
+/* Filtering & CSV */
+document.getElementById('applyFilter').addEventListener('click', ()=>{
+  const dept = document.getElementById('filterDept').value.trim();
+  const q = document.getElementById('searchText').value.trim().toLowerCase();
+  let filtered = visible.slice();
+  if (dept) filtered = filtered.filter(r=> (r['Branch']||r['branch']||r['Department']||r['dept']||'').toString() === dept);
+  if (q) filtered = filtered.filter(r => {
+    return Object.values(r).join(' ').toLowerCase().includes(q);
+  });
+  renderTable(filtered);
+  renderStats(filtered);
+});
+
+document.getElementById('downloadCsv').addEventListener('click', () => {
+  const rows = visible.map(r => {
+    // raw date
+    let rawDate = r['Date'] || r['Submitted_At'] || '';
+
+    // format date nicely
+    let formattedDate = rawDate;
+    if (rawDate) {
+      const d = new Date(rawDate);
+      if (!isNaN(d.getTime())) {
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const yyyy = d.getFullYear();
+
+        const hh = String(d.getHours()).padStart(2, '0');
+        const min = String(d.getMinutes()).padStart(2, '0');
+
+        formattedDate = `${dd}-${mm}-${yyyy} ${hh}:${min}`;
+      }
+    }
+
+    return {
+      Student: r['Student_Name']||r['studentName']||r['Name']||'',
+      Department: r['Branch']||r['branch']||r['Department']||'',
+      Feedback: r['Feedbacks']||r['feedback']||r['Feedback']||'',
+      Rating: r['Rating']||r['Star']||r['rating']||'',
+      Date: formattedDate
+    };
+  });
+
+  if (!rows.length) return alert('No data to download');
+
+  const csv = [Object.keys(rows[0]).join(',')]
+    .concat(rows.map(r =>
+      Object.values(r)
+        .map(v => `"${String(v).replace(/"/g,'""')}"`)
+        .join(',')
+    ))
+    .join('\n');
+
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = (collegeCode || 'college') + '_feedbacks.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+/* load on start */
+loadFeedbacks();
+</script>
+</body>
+</html>

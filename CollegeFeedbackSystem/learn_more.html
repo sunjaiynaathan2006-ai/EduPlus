@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="logo.png">
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn More - EduPlus</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(120deg, #e8f4f8, #f7fbfc);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: #003b73; /* Deep EduPlus Blue */
+      color: white;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: white;
+      padding: 5px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #cce5ff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px 50px;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .hero h2 {
+      color: #003b73;
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #555;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      padding: 35px 25px;
+      text-align: center;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h3 {
+      font-size: 22px;
+      color: #003b73;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .icon {
+      font-size: 40px;
+      color: #003b73;
+      margin-bottom: 15px;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-top: 50px;
+      animation: fadeUp 1.2s ease-in-out;
+    }
+
+    .buttons a {
+      text-decoration: none;
+      background: #003b73;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin: 10px;
+      display: inline-block;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .buttons a:hover {
+      transform: scale(1.05);
+      background: #002a52;
+    }
+
+    footer {
+      background: #003b73;
+      color: white;
+      text-align: center;
+      padding: 18px;
+      font-size: 14px;
+      margin-top: 80px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="EduPlus Logo">
+      <h1>EduPlus</h1>
+    </div>
+    <nav>
+   <a href="index.htm">Home</a><span class="separator"> | </span>
+  <a href="about_us.html">About Us</a><span class="separator"> | </span>
+  <a href="learn_more.html">Learn More</a><span class="separator"> | </span>
+  <a href="student_login.html">Student Login</a><span class="separator"> | </span>
+  <a href="college_login.html">College Login</a><span class="separator"> | </span>
+  <a href="college_register.html">Register College</a><span class="separator"> | </span>
+  <a href="student_feedback.html">Student Feedback</a><span class="separator"> | </span>
+  <a href="contact.html">Contact</a><span class="separator"> | </span>
+  <a href="get_started.html" class="cta">Get Started</a>
+</nav>
+  </header>
+
+  <section class="hero">
+    <h2>Discover How EduPlus Transforms College Feedback</h2>
+    <p>EduPlus bridges the communication gap between students and institutions.  
+       It offers a secure, transparent, and data-driven feedback system that empowers both learners and administrators.</p>
+  </section>
+
+  <section class="features">
+    <div class="card">
+      <div class="icon">🎓</div>
+      <h3>Student Dashboard</h3>
+      <p>Students can provide feedback for faculty and facilities securely, with options for anonymous submissions to ensure honest insights.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏫</div>
+      <h3>College Administration</h3>
+      <p>College admins can monitor feedback, generate performance insights, and take actionable steps to improve teaching quality.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧠</div>
+      <h3>Super Admin Control</h3>
+      <p>The super admin manages multiple institutions, verifies registrations, and ensures smooth coordination between colleges.</p>
+    </div>
+  </section>
+
+  <div class="buttons">
+    <a href="index.htm">⬅ Back to Home</a>
+    <a href="college_login.html">🚀 Go to College Login</a>
+  </div>
+
+  <footer>
+    © 2025 EduPlus Portal — Designed & Developed by Sunjaiy
+  </footer>
+
+</body>
+</html>

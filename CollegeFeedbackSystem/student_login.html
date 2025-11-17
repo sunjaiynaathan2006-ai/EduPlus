@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPlus - Student Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #e8f0ff, #f0f7ff); /* Light blue gradient */
+  color: #333;
+}
+
+
+    /* Animated background particles */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(147, 51, 234, 0.2) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      33% { transform: translate(30px, -30px); }
+      66% { transform: translate(-20px, 20px); }
+    }
+
+    /* Header with dark blue bar */
+    header {
+      background: #003d7a;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    header .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      animation: fadeIn 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header .brand img {
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    header .brand img:hover {
+      transform: rotate(5deg) scale(1.1);
+    }
+
+    header .brand h1 {
+      color: white;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      animation: fadeIn 0.8s ease-out 0.4s both;
+    }
+
+    nav a {
+      color: white;
+      padding: 10px 16px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: left 0.3s ease;
+      z-index: -1;
+      border-radius: 8px;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+      transform: translateY(-2px);
+    }
+
+    nav a:hover::before {
+      left: 0;
+    }
+
+    /* Container */
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 80px 40px;
+      gap: 50px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Info and Login boxes with glassmorphism */
+    .info-box, .login-box {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      padding: 40px;
+      width: 440px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .info-box {
+      animation-delay: 0.2s;
+    }
+
+    .login-box {
+      animation-delay: 0.4s;
+    }
+
+    .info-box:hover, .login-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 80px rgba(102, 126, 234, 0.25);
+    }
+
+    .info-box h2 {
+      font-size: 32px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .info-box p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .info-box ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .info-box ul li {
+      margin-bottom: 15px;
+      font-size: 16px;
+      color: #444;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      border-radius: 12px;
+      border-left: 4px solid #667eea;
+      transition: all 0.3s ease;
+      animation: slideInLeft 0.6s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .info-box ul li:nth-child(1) { animation-delay: 0.5s; }
+    .info-box ul li:nth-child(2) { animation-delay: 0.6s; }
+    .info-box ul li:nth-child(3) { animation-delay: 0.7s; }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .info-box ul li:hover {
+      transform: translateX(10px);
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+      border-left-width: 6px;
+    }
+
+    .login-box h3 {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .login-box > p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 15px;
+    }
+
+    label {
+      display: block;
+      color: #667eea;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 18px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      border: 2px solid rgba(102, 126, 234, 0.2);
+      outline: none;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.9);
+      font-family: "Inter", sans-serif;
+    }
+
+    input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .password-field {
+      position: relative;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      right: 15px;
+      top: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    }
+
+    .toggle-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .toggle-btn:active {
+      transform: scale(0.95);
+    }
+
+    .error-message {
+      color: #ef4444;
+      font-size: 14px;
+      margin-bottom: 15px;
+      display: none;
+      padding: 10px;
+      background: rgba(239, 68, 68, 0.1);
+      border-radius: 8px;
+      border-left: 3px solid #ef4444;
+    }
+
+    button.login-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button.login-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    button.login-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    button.login-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+
+    button.login-btn:active {
+      transform: translateY(-1px);
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .footer-text a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .footer-text a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -2px;
+      left: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.3s ease;
+    }
+
+    .footer-text a:hover::after {
+      width: 100%;
+    }
+
+    .footer-text a:hover {
+      color: #764ba2;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+      margin-top: 80px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 1;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 30px;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      nav a {
+        font-size: 13px;
+        padding: 8px 12px;
+      }
+
+      .container {
+        padding: 40px 20px;
+      }
+
+      .info-box, .login-box {
+        width: 100%;
+        max-width: 440px;
+      }
+    }
+
+    /* Loading animation */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .loading::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      margin: -10px 0 0 -10px;
+      border: 2px solid white;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="logo.png" alt="EduPlus Logo">
+    <h1>EduPlus</h1>
+  </div>
+
+  <nav>
+    <a href="index.htm">Home</a>
+    <a href="about_us.html">About Us</a>
+    <a href="learn_more.html">Learn More</a>
+    <a href="student_login.html">Student Login</a>
+    <a href="college_login.html">College Login</a>
+    <a href="college_register.html">Register College</a>
+    <a href="student_feedback.html">Student Feedback</a>
+    <a href="contact.html">Contact</a>
+    <a href="get_started.html" style="background: #ffd700; color: #003d7a; font-weight: 700; padding: 10px 20px;">Get Started</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="info-box">
+    <h2>Student Access — Secure & Easy</h2>
+    <p>Use your student ID to securely sign in and submit anonymous or named feedback for courses, faculty, and facilities.</p>
+    <ul>
+      <li>✅ Anonymous submissions option</li>
+      <li>📊 Dashboard-ready analytics</li>
+      <li>🔒 Secure student authentication</li>
+    </ul>
+  </div>
+
+  <div class="login-box">
+    <h3>Student Login</h3>
+    <p>Sign in to submit feedback or view your previous submissions.</p>
+
+    <form id="loginForm" onsubmit="studentLogin(event)">
+      <label for="studentId">Student ID</label>
+      <input type="text" id="studentId" name="studentId" placeholder="e.g., S123456" required>
+
+      <label for="password">Password</label>
+      <div class="password-field">
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        <button type="button" class="toggle-btn" onclick="togglePassword()">Show</button>
+      </div>
+
+      <p id="errorMsg" class="error-message">Please enter both Student ID and password.</p>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <p class="footer-text">
+      Forgot password? <a href="mailto:sunjaiynaathan2006@gmail.com?subject=Password Reset Request - EduPlus">Contact admin</a>
+    </p>
+
+    <p class="footer-text">Not a student? <a href="index.htm">Return to home</a></p>
+  </div>
+</div>
+
+<footer>
+  © 2025 EduPlus Portal — Designed & Developed by Sunjaiy
+</footer>
+
+<script>
+  function togglePassword() {
+    const pass = document.getElementById("password");
+    const btn = document.querySelector(".toggle-btn");
+    if (pass.type === "password") {
+      pass.type = "text";
+      btn.textContent = "Hide";
+    } else {
+      pass.type = "password";
+      btn.textContent = "Show";
+    }
+  }
+
+  async function studentLogin(event) {
+    event.preventDefault();
+
+    const id = document.getElementById("studentId").value.trim();
+    const password = document.getElementById("password").value.trim();
+const scriptURL = "https://script.google.com/macros/s/AKfycbxL1nVKOtNdEm9sJzZ7PZEX8udUhg0P0LEJDOLsEfHgux7Q3qE-YFw1D-9_c_sBDp4Xsw/exec";
+
+    const loginBtn = document.querySelector('.login-btn');
+
+    loginBtn.classList.add('loading');
+    loginBtn.textContent = 'Logging in...';
+
+    try {
+      const response = await fetch(
+        `${scriptURL}?action=studentLogin&id=${encodeURIComponent(id)}&password=${encodeURIComponent(password)}`
+      );
+      const result = await response.json();
+
+      if (result.success && result.data)
+ {
+  alert("✅ Login successful!");
+
+
+// Save everything for dashboard
+localStorage.setItem("studentId", result.data.Student_ID);
+localStorage.setItem("studentName", result.data.Name);
+localStorage.setItem("studentRollNo", result.data.Roll_No);
+localStorage.setItem("studentEmail", result.data.Gmail);
+localStorage.setItem("studentNumber", result.data.Number);
+localStorage.setItem("studentYear", result.data.Course_Year);
+localStorage.setItem("studentBranch", result.data.Branch);
+localStorage.setItem("studentSection", result.data.Section);
+localStorage.setItem("collegeCode", result.data.College_Code);
+localStorage.setItem("collegeName", result.data.College_Name);
+  // Redirect to dashboard
+  setTimeout(() => {
+  window.location.href = "student_dashboard.html";
+}, 500);
+
+
+      } else {
+        alert("❌ Invalid ID or Password");
+        loginBtn.classList.remove('loading');
+        loginBtn.textContent = 'Login';
+      }
+    } catch (err) {
+      console.error("Error:", err);
+      alert("⚠️ Network error. Try again.");
+      loginBtn.classList.remove('loading');
+      loginBtn.textContent = 'Login';
+    }
+  }
+</script>
+
+</body>
+</html>

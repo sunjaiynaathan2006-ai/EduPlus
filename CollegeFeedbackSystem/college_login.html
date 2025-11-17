@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Login - EduPlus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #e8f0ff, #f0f7ff); /* Light blue gradient */
+  color: #333;
+}
+    /* Animated background particles */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(147, 51, 234, 0.2) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      33% { transform: translate(30px, -30px); }
+      66% { transform: translate(-20px, 20px); }
+    }
+
+    /* Header with dark blue bar */
+    header {
+      background: #003d7a;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    header .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      animation: fadeIn 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header .brand img {
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    header .brand img:hover {
+      transform: rotate(5deg) scale(1.1);
+    }
+
+    header .brand h1 {
+      color: white;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      animation: fadeIn 0.8s ease-out 0.4s both;
+    }
+
+    nav a {
+      color: white;
+      padding: 10px 16px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: left 0.3s ease;
+      z-index: -1;
+      border-radius: 8px;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+      transform: translateY(-2px);
+    }
+
+    nav a:hover::before {
+      left: 0;
+    }
+
+    .container {
+      width: 450px;
+      max-width: 90%;
+      margin: 100px auto;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      padding: 45px;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 0.8s ease-out;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .container:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 80px rgba(102, 126, 234, 0.25);
+    }
+
+    h2 {
+      text-align: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 35px;
+      font-size: 32px;
+      font-weight: 800;
+    }
+
+    label {
+      display: block;
+      color: #667eea;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 18px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      border: 2px solid rgba(102, 126, 234, 0.2);
+      outline: none;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.9);
+      font-family: "Inter", sans-serif;
+    }
+
+    input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+      transform: translateY(-2px);
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      font-size: 17px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+
+    button:active {
+      transform: translateY(-1px);
+    }
+
+    .loading {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .loading::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      margin: -10px 0 0 -10px;
+      border: 2px solid white;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .footer-text {
+      text-align: center;
+      font-size: 14px;
+      margin-top: 25px;
+      color: #666;
+    }
+
+    .footer-text a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .footer-text a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -2px;
+      left: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: width 0.3s ease;
+    }
+
+    .footer-text a:hover::after {
+      width: 100%;
+    }
+
+    .footer-text a:hover {
+      color: #764ba2;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 30px;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      nav a {
+        font-size: 13px;
+        padding: 8px 12px;
+      }
+
+      .container {
+        margin: 50px auto;
+        padding: 35px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="EduPlus Logo">
+      <h1>EduPlus</h1>
+    </div>
+    <nav>
+      <a href="index.htm">Home</a>
+      <a href="about_us.html">About Us</a>
+      <a href="learn_more.html">Learn More</a>
+      <a href="student_login.html">Student Login</a>
+      <a href="college_login.html">College Login</a>
+      <a href="college_register.html">Register College</a>
+      <a href="student_feedback.html">Student Feedback</a>
+      <a href="contact.html">Contact</a>
+      <a href="get_started.html" style="background: #ffd700; color: #003d7a; font-weight: 700; padding: 10px 20px;">Get Started</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>College Login</h2>
+    <form>
+      <label for="collegeCode">College Code</label>
+      <input type="text" id="collegeCode" name="college_code" placeholder="Enter College Code" required>
+      
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter Password" required>
+      
+      <button type="submit">Login</button>
+    </form>
+    <div class="footer-text">
+      New college? <a href="college_register.html">Register here</a>
+    </div>
+  </div>
+
+  <!-- Script for redirection (unchanged backend logic) -->
+  <script>
+const url = "https://script.google.com/macros/s/AKfycbxL1nVKOtNdEm9sJzZ7PZEX8udUhg0P0LEJDOLsEfHgux7Q3qE-YFw1D-9_c_sBDp4Xsw/exec";
+document.querySelector("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const collegeCode = document.querySelector("#collegeCode").value.trim();
+  const password = document.querySelector("#password").value.trim();
+  const button = document.querySelector("button");
+
+  if (!collegeCode || !password) {
+    alert("Please enter both College Code and Password!");
+    return;
+  }
+
+  button.classList.add('loading');
+  button.textContent = 'Logging in...';
+
+  try {
+     const response = await fetch(`${url}?action=collegeLogin&college_code=${encodeURIComponent(collegeCode)}&password=${encodeURIComponent(password)}`);
+
+    const data = await response.json();
+
+    if (data.success && data.data && data.data.profile) {
+      const profile = data.data.profile;
+      alert(`Welcome ${profile.College_Name}!`);
+      localStorage.setItem("collegeCode", profile.College_Code);
+      window.location.href = "college_dashboard.html";
+    } else {
+      alert(data.message || "Invalid credentials or not approved yet!");
+      button.classList.remove('loading');
+      button.textContent = 'Login';
+    }
+  } catch (error) {
+    alert("Error connecting to server!");
+    console.error(error);
+    button.classList.remove('loading');
+    button.textContent = 'Login';
+  }
+});
+  </script>
+</body>
+</html>

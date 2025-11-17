@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - EduPlus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+   body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #e8f0ff, #f0f7ff); /* Light blue gradient */
+  color: #333;
+}
+
+    /* Animated background particles */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(147, 51, 234, 0.2) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      33% { transform: translate(30px, -30px); }
+      66% { transform: translate(-20px, 20px); }
+    }
+
+    /* Header with dark blue bar */
+    header {
+      background: #003d7a;
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .logo-container img {
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+  transition: transform 0.3s ease;
+  vertical-align: middle;
+  margin-bottom: -8px; /* 👈 ADD THIS LINE */
+}
+
+
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo-container img {
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .logo-container img:hover {
+      transform: rotate(5deg) scale(1.1);
+    }
+
+    .logo-container h1 {
+      color: white;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      animation: fadeIn 0.8s ease-out 0.4s both;
+    }
+
+    nav a {
+      color: white;
+      padding: 10px 16px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: left 0.3s ease;
+      z-index: -1;
+      border-radius: 8px;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+      transform: translateY(-2px);
+    }
+
+    nav a:hover::before {
+      left: 0;
+    }
+
+    section {
+      max-width: 750px;
+      margin: 80px auto;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 50px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease-out;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 80px rgba(102, 126, 234, 0.25);
+    }
+
+    h1 {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    label {
+      color: #667eea;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+      display: block;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 15px 18px;
+      border: 2px solid rgba(102, 126, 234, 0.2);
+      border-radius: 12px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.9);
+      font-family: "Inter", sans-serif;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+      transform: translateY(-2px);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      font-size: 17px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+
+    button:active {
+      transform: translateY(-1px);
+    }
+
+    .loading {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .loading::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      margin: -10px 0 0 -10px;
+      border: 2px solid white;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    footer {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+      margin-top: 80px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 1;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    footer a {
+      color: #ffd700;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    footer a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -2px;
+      left: 0;
+      background: #ffd700;
+      transition: width 0.3s ease;
+    }
+
+    footer a:hover::after {
+      width: 100%;
+    }
+
+    footer a:hover {
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 30px;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      nav a {
+        font-size: 13px;
+        padding: 8px 12px;
+      }
+
+      section {
+        margin: 50px 20px;
+        padding: 35px 25px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display: flex; align-items: center; background-color: #043B74; padding: 12px 24px;">
+  <img src="logo.png" alt="EduPlus Logo" style="width: 42px; height: 42px; border-radius: 12px; background: white; margin-right: 12px;">
+  <span style="font-weight: 600; font-size: 24px; color: white;">EduPlus</span>
+</div>
+
+    <nav>
+      <a href="index.htm">Home</a>
+      <a href="about_us.html">About Us</a>
+      <a href="learn_more.html">Learn More</a>
+      <a href="student_login.html">Student Login</a>
+      <a href="college_login.html">College Login</a>
+      <a href="college_register.html">Register College</a>
+      <a href="student_feedback.html">Student Feedback</a>
+      <a href="contact.html">Contact</a>
+      <a href="get_started.html" style="background: #ffd700; color: #003d7a; font-weight: 700; padding: 10px 20px;">Get Started</a>
+    </nav>
+  </header>
+
+  <section>
+    <h1>Contact Us</h1>
+    <form id="contactForm">
+      <div>
+        <label for="name">Your Name</label>
+        <input type="text" name="name" id="name" placeholder="Enter your full name" required>
+      </div>
+      
+      <div>
+        <label for="email">Your Email</label>
+        <input type="email" name="email" id="email" placeholder="example@email.com" required>
+      </div>
+      
+      <div>
+        <label for="subject">Subject</label>
+        <input type="text" name="subject" id="subject" placeholder="What is this about?" required>
+      </div>
+      
+      <div>
+        <label for="message">Your Message</label>
+        <textarea name="message" id="message" rows="5" placeholder="Write your message here..." required></textarea>
+      </div>
+      
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 EduPlus | Developed by Sunjaiy Naathan & Team | 
+    <a href="mailto:sunjaiynaathan2006@gmail.com">Contact Us</a>
+  </footer>
+
+<script>
+let isSubmitting = false;  // ✅ Added
+
+document.getElementById("contactForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  if (isSubmitting) return;     // ✅ Added
+  isSubmitting = true;          // ✅ Added
+
+  const form = e.target;
+  const button = form.querySelector('button');
+  const formData = new FormData(form);
+  formData.append("action", "contactMessage");
+
+  button.classList.add('loading');
+  button.textContent = 'Sending...';
+
+  try {
+    const response = await fetch(
+     "https://script.google.com/macros/s/AKfycbxL1nVKOtNdEm9sJzZ7PZEX8udUhg0P0LEJDOLsEfHgux7Q3qE-YFw1D-9_c_sBDp4Xsw/exec",
+      { method: "POST", body: formData }
+    );
+
+    const result = await response.json();
+    console.log("Response from server:", result);
+
+    // Remove old toast
+    document.querySelectorAll(".toast").forEach(t => t.remove());
+
+    // Create toast
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent =
+      result.data?.message ||
+      result.message ||
+      (result.success ? "✅ Message sent successfully!" : "⚠️ Something went wrong!");
+
+    toast.style.position = "fixed";
+    toast.style.top = "25px";
+    toast.style.left = "50%";
+    toast.style.transform = "translateX(-50%)";
+    toast.style.background = result.success ? "#28a745" : "#dc3545";
+    toast.style.color = "white";
+    toast.style.padding = "14px 28px";
+    toast.style.borderRadius = "10px";
+    toast.style.fontFamily = "Inter, sans-serif";
+    toast.style.fontWeight = "500";
+    toast.style.fontSize = "15px";
+    toast.style.boxShadow = "0 3px 12px rgba(0,0,0,0.2)";
+    toast.style.opacity = "0";
+    toast.style.zIndex = "9999";
+    toast.style.transition = "opacity 0.4s ease, transform 0.4s ease";
+    toast.style.transform = "translate(-50%, -20px)";
+    
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.opacity = "1";
+      toast.style.transform = "translate(-50%, 0)";
+    }, 100);
+
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transform = "translate(-50%, -20px)";
+      setTimeout(() => toast.remove(), 500);
+    }, 4000);
+
+    if (result.success || result.data?.message) {
+      form.reset();
+    }
+
+  } catch (err) {
+    console.error(err);
+
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = "❌ Failed to send message. Please try again.";
+
+    toast.style.position = "fixed";
+    toast.style.top = "25px";
+    toast.style.left = "50%";
+    toast.style.transform = "translateX(-50%)";
+    toast.style.background = "#dc3545";
+    toast.style.color = "white";
+    toast.style.padding = "14px 28px";
+    toast.style.borderRadius = "10px";
+    toast.style.fontFamily = "Inter, sans-serif";
+    toast.style.fontWeight = "500";
+    toast.style.fontSize = "15px";
+    toast.style.boxShadow = "0 3px 12px rgba(0,0,0,0.2)";
+    toast.style.opacity = "0";
+    toast.style.zIndex = "9999";
+    toast.style.transition = "opacity 0.4s ease, transform 0.4s ease";
+    toast.style.transform = "translate(-50%, -20px)";
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.opacity = "1";
+      toast.style.transform = "translate(-50%, 0)";
+    }, 100);
+
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transform = "translate(-50%, -20px)";
+      setTimeout(() => toast.remove(), 500);
+    }, 4000);
+  }
+
+  button.classList.remove('loading');
+  button.textContent = 'Send Message';
+
+  isSubmitting = false;  // ✅ Added (unlocks button)
+});
+</script>
+</body>
+</html>

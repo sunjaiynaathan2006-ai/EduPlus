@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPlus - Feedback Management System</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f8fc;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Navbar - Exact Blue Color */
+    header {
+      background: linear-gradient(135deg, #003d82 0%, #0056b3 50%, #003d82 100%);
+      color: white;
+      padding: 18px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0, 61, 130, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: slideInLeft 0.8s ease;
+    }
+
+    .logo-container img {
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .logo-container img:hover {
+      transform: rotate(5deg) scale(1.05);
+    }
+
+    .logo-container h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffd700;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: slideInRight 0.8s ease;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 14px;
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      border-radius: 6px;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: #ffd700;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    nav a:hover {
+      color: #ffd700;
+      transform: translateY(-2px);
+    }
+
+    nav a:hover::after {
+      width: 80%;
+    }
+
+    .separator {
+      color: rgba(255, 255, 255, 0.3);
+      font-weight: 300;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+      color: #003d82;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .cta:hover {
+      background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+    }
+
+    .cta::after {
+      display: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 100px 10%;
+      background: linear-gradient(135deg, #f0f7ff 0%, #e3f2fd 100%);
+      gap: 50px;
+      animation: fadeIn 1s ease;
+    }
+
+    .hero-text {
+      flex: 1;
+      animation: slideInLeft 1s ease;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 58px;
+      color: #003d82;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+
+    .hero-text p {
+      font-size: 19px;
+      color: #555;
+      margin-bottom: 35px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons a {
+      display: inline-block;
+      text-decoration: none;
+      padding: 14px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      margin-right: 15px;
+      transition: all 0.3s ease;
+      font-size: 16px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #003d82, #0056b3);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(0, 61, 130, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 61, 130, 0.5);
+    }
+
+    .btn-outline {
+      border: 2px solid #003d82;
+      color: #003d82;
+      background: white;
+    }
+
+    .btn-outline:hover {
+      background: #003d82;
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .hero-img {
+      flex: 1;
+      text-align: right;
+      animation: slideInRight 1s ease;
+    }
+
+    .hero-img img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 61, 130, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .hero-img img:hover {
+      transform: scale(1.02);
+    }
+
+    /* Stats Section */
+    .stats {
+      background: linear-gradient(135deg, #003d82, #0056b3);
+      padding: 60px 10%;
+      display: flex;
+      justify-content: space-around;
+      gap: 40px;
+      color: white;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      flex: 1;
+      min-width: 200px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .stat-item h2 {
+      font-size: 48px;
+      font-weight: 700;
+      color: #ffd700;
+      margin-bottom: 10px;
+    }
+
+    .stat-item p {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    /* Features Section */
+    .features {
+      padding: 80px 10%;
+      text-align: center;
+      background: white;
+    }
+
+    .features h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      color: #003d82;
+      margin-bottom: 20px;
+      font-weight: 900;
+    }
+
+    .features > p {
+      color: #666;
+      max-width: 750px;
+      margin: 0 auto 50px;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .feature-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 35px;
+      margin-top: 50px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 61, 130, 0.1);
+      overflow: hidden;
+      transition: all 0.4s ease;
+      border: 2px solid transparent;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 61, 130, 0.2);
+      border-color: #ffd700;
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-content {
+      padding: 25px;
+      text-align: left;
+    }
+
+    .card h3 {
+      color: #003d82;
+      margin-bottom: 12px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: #666;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    /* How It Works Section */
+    .how-it-works {
+      padding: 80px 10%;
+      background: linear-gradient(135deg, #f0f7ff 0%, #e3f2fd 100%);
+    }
+
+    .how-it-works h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      color: #003d82;
+      text-align: center;
+      margin-bottom: 60px;
+      font-weight: 900;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .step {
+      text-align: center;
+      padding: 30px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 61, 130, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .step:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 61, 130, 0.2);
+    }
+
+    .step-number {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #003d82, #0056b3);
+      color: #ffd700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 auto 20px;
+      box-shadow: 0 4px 15px rgba(0, 61, 130, 0.3);
+    }
+
+    .step h3 {
+      color: #003d82;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .step p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Testimonials Section */
+    .testimonials {
+      padding: 80px 10%;
+      background: white;
+      text-align: center;
+    }
+
+    .testimonials h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      color: #003d82;
+      margin-bottom: 60px;
+      font-weight: 900;
+    }
+
+    .testimonial-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+    }
+
+    .testimonial {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 61, 130, 0.1);
+      transition: all 0.3s ease;
+      border-left: 4px solid #ffd700;
+    }
+
+    .testimonial:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 61, 130, 0.2);
+    }
+
+    .testimonial p {
+      font-style: italic;
+      color: #555;
+      margin-bottom: 20px;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      color: #003d82;
+      font-size: 16px;
+    }
+
+    .testimonial-role {
+      color: #777;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    /* Gallery Section */
+    .gallery {
+      padding: 80px 10%;
+      background: linear-gradient(135deg, #f0f7ff 0%, #e3f2fd 100%);
+    }
+
+    .gallery h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      color: #003d82;
+      text-align: center;
+      margin-bottom: 60px;
+      font-weight: 900;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 61, 130, 0.15);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 35px rgba(0, 61, 130, 0.25);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: 100px 10%;
+      background: linear-gradient(135deg, #003d82, #0056b3);
+      text-align: center;
+      color: white;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      margin-bottom: 20px;
+      font-weight: 900;
+      color: #ffd700;
+    }
+
+    .cta-section p {
+      font-size: 20px;
+      margin-bottom: 40px;
+      opacity: 0.95;
+    }
+
+    .cta-section a {
+      display: inline-block;
+      background: #ffd700;
+      color: #003d82;
+      padding: 16px 40px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+    }
+
+    .cta-section a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #003d82 0%, #0056b3 100%);
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      font-size: 15px;
+      box-shadow: 0 -4px 20px rgba(0, 61, 130, 0.2);
+    }
+
+    footer a {
+      color: #ffd700;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    footer a:hover {
+      color: #ffed4e;
+      text-decoration: underline;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      header {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 15px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        flex-direction: column;
+        padding: 60px 5%;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 38px;
+      }
+
+      .hero-img img {
+        width: 100%;
+      }
+
+      .stats {
+        flex-direction: column;
+      }
+
+      .features, .how-it-works, .testimonials, .gallery, .cta-section {
+        padding: 60px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="EduPlus Logo">
+      <h1>EduPlus</h1>
+    </div>
+    <nav>
+      <a href="index.htm">Home</a><span class="separator"> | </span>
+      <a href="about_us.html">About Us</a><span class="separator"> | </span>
+      <a href="learn_more.html">Learn More</a><span class="separator"> | </span>
+      <a href="student_login.html">Student Login</a><span class="separator"> | </span>
+      <a href="college_login.html">College Login</a><span class="separator"> | </span>
+      <a href="college_register.html">Register College</a><span class="separator"> | </span>
+      <a href="student_feedback.html">Student Feedback</a><span class="separator"> | </span>
+      <a href="contact.html">Contact</a><span class="separator"> | </span>
+      <a href="get_started.html" class="cta">Get Started</a>
+    </nav>
+  </header>
+
+
+<div class="eduplus-quotes-bar">
+  <div class="quotes-track">
+    <span>🎓 "Education is the passport to the future — tomorrow belongs to those who prepare today."</span>
+    <span>🚀 "Innovation begins with curiosity — never stop asking, never stop learning."</span>
+    <span>💡 "Feedback is not criticism; it's the fuel that powers growth."</span>
+    <span>🌈 "Your journey of learning starts with a single question — keep exploring."</span>
+    <span>🔥 "Dream big, learn more, achieve beyond limits — EduPlus empowers you."</span>
+    <span>🌍 "Great minds don’t think alike; they think together — collaborate and grow."</span>
+    <span>📚 "Consistency beats talent when talent doesn’t work hard."</span>
+    <span>💫 "Learning is the bridge between where you are and where you want to be."</span>
+    <span>🎯 "Focus on progress, not perfection — every step counts."</span>
+    <span>🌟 "Empowered students build empowered societies — start with EduPlus."</span>
+    <span>⚡ "One idea can change everything — let yours begin here."</span>
+    <span>🧠 "Smart work + consistent learning = unstoppable success."</span>
+    <span>💻 "Technology is powerful, but knowledge makes it meaningful."</span>
+    <span>💬 "Your feedback can shape a better tomorrow — keep sharing, keep improving."</span>
+    <span>🔑 "The key to success lies in learning from every experience."</span>
+    <span>🌠 "Don’t just follow the path — create your own with education as your guide."</span>
+    <span>🕊️ "True education liberates the mind and inspires the soul."</span>
+    <span>🏆 "Excellence is not an act, but a habit — build it every day."</span>
+    <span>🎓 "At EduPlus, learning meets innovation — where ideas come alive."</span>
+    <span>💡 "Change begins with knowledge, and knowledge begins with you."</span>
+  </div>
+</div>
+
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Transform College Feedback into Meaningful Insights</h1>
+      <p>EduPlus helps institutions collect, manage, and analyze student feedback effortlessly — bridging the gap between students and administrators.</p>
+      <div class="hero-buttons">
+        <a href="get_started.html" class="btn-primary">Get Started</a>
+        <a href="learn_more.html" class="btn-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1600&auto=format&fit=crop" alt="College Students Discussion">
+    </div>
+  </section>
+
+
+  <section class="stats">
+    <div class="stat-item">
+      <h2>500+</h2>
+      <p>Colleges Using EduPlus</p>
+    </div>
+    <div class="stat-item">
+      <h2>50K+</h2>
+      <p>Students Engaged</p>
+    </div>
+    <div class="stat-item">
+      <h2>95%</h2>
+      <p>Satisfaction Rate</p>
+    </div>
+    <div class="stat-item">
+      <h2>24/7</h2>
+      <p>Support Available</p>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Our Key Features</h2>
+    <p>Empowering colleges with digital solutions to improve transparency and academic growth.</p>
+
+    <div class="feature-cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop" alt="Feedback Management">
+        <div class="card-content">
+          <h3>Smart Feedback System</h3>
+          <p>Collect student opinions quickly with user-friendly digital forms and automatic analytics.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" alt="Student Portal">
+        <div class="card-content">
+          <h3>Student-Centric Portal</h3>
+          <p>Provide students with a simple and intuitive interface to voice their opinions securely.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?q=80&w=1200&auto=format&fit=crop" alt="Analytics Dashboard">
+        <div class="card-content">
+          <h3>Real-Time Analytics</h3>
+          <p>Visualize feedback in real time with detailed insights and performance metrics.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1200&auto=format&fit=crop" alt="Secure Platform">
+        <div class="card-content">
+          <h3>Secure & Private</h3>
+          <p>Enterprise-grade security ensures all feedback remains confidential and protected.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200&auto=format&fit=crop" alt="Reports">
+        <div class="card-content">
+          <h3>Comprehensive Reports</h3>
+          <p>Generate detailed reports with actionable insights for administration decisions.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1200&auto=format&fit=crop" alt="Easy Integration">
+        <div class="card-content">
+          <h3>Easy Integration</h3>
+          <p>Seamlessly integrate with existing college management systems and workflows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Register Your College</h3>
+        <p>Sign up your institution and set up your admin dashboard in minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Students Provide Feedback</h3>
+        <p>Students log in and submit their feedback through an intuitive interface.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Analyze & Act</h3>
+        <p>Review analytics, generate reports, and implement improvements based on insights.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Continuous Improvement</h3>
+        <p>Track progress over time and create a culture of continuous enhancement.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2>What People Are Saying</h2>
+    <div class="testimonial-cards">
+      <div class="testimonial">
+        <p>"EduPlus has revolutionized how we collect and act on student feedback. The analytics dashboard is incredibly powerful!"</p>
+        <div class="testimonial-author">Dr. Priya Sharma</div>
+        <div class="testimonial-role">Principal, City Engineering College</div>
+      </div>
+      <div class="testimonial">
+        <p>"As a student, I finally feel heard. The platform is so easy to use and I can see real changes happening based on our feedback."</p>
+        <div class="testimonial-author">Rahul Kumar</div>
+        <div class="testimonial-role">3rd Year CS Student</div>
+      </div>
+      <div class="testimonial">
+        <p>"The implementation was seamless and the support team is outstanding. Highly recommend for any educational institution!"</p>
+        <div class="testimonial-author">Prof. Anil Mehta</div>
+        <div class="testimonial-role">HOD, Department of IT</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <h2>EduPlus in Action</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=1200&auto=format&fit=crop" alt="Campus Life">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1200&auto=format&fit=crop" alt="Students Collaborating">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1200&auto=format&fit=crop" alt="Lecture Hall">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=1200&auto=format&fit=crop" alt="Study Group">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop" alt="Campus Events">
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1200&auto=format&fit=crop" alt="Digital Learning">
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>Ready to Transform Your Institution?</h2>
+    <p>Join hundreds of colleges already using EduPlus to create better learning environments</p>
+    <a href="get_started.html">Get Started Today</a>
+  </section>
+
+  <footer>
+    © 2025 EduPlus | Developed by Sunjaiy Naathan and his team | 
+    <a href="mailto:sunjaiynaathan2006@gmail.com">Contact- +91 9345524923</a>
+  </footer>
+</body>
+</html>

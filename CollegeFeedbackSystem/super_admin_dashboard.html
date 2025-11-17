@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>EduPlus - Super Admin Dashboard</title>
+  <link rel="icon" href="logo.png" type="image/png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    body{font-family:'Poppins',sans-serif;background:#f5f8ff;margin:0}
+    header{background:#012b61;color:#fff;padding:18px 28px;font-size:20px;font-weight:600}
+    .dashboard{display:flex;justify-content:center;gap:36px;margin:36px 0}
+    .card{background:#eaf1ff;padding:28px;width:260px;text-align:center;border-radius:16px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    .card h2{margin:0;color:#002d72;font-size:18px}
+    .card p{font-size:34px;color:#004aad;margin:12px 0 0;font-weight:700}
+    h3{text-align:center;color:#002d72;margin-top:52px}
+    table{width:92%;margin:22px auto;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.06)}
+    th,td{padding:12px 14px;text-align:center;border-bottom:1px solid #eee}
+    th{background:#002d72;color:#fff;font-weight:600}
+    tr:hover{background:#f1f6ff}
+    button{border:none;border-radius:6px;padding:8px 12px;font-weight:600;cursor:pointer}
+    .approve{background:#2ecc71;color:#fff}
+    .reject{background:#e74c3c;color:#fff;margin-left:8px}
+    .muted{color:#6b7280;font-size:13px}
+  </style>
+</head>
+<body>
+  <header>EduPlus — Super Admin Dashboard</header>
+
+  <div class="dashboard">
+    <div class="card">
+      <h2>Total Colleges</h2>
+      <p id="totalColleges">0</p>
+      <div class="muted">Registered colleges</div>
+    </div>
+
+    <div class="card">
+      <h2>Total Feedback</h2>
+      <p id="totalFeedback">0</p>
+      <div class="muted">Feedback entries</div>
+    </div>
+
+    <div class="card">
+      <h2>Pending Approvals</h2>
+      <p id="pendingApprovals">0</p>
+      <div class="muted">Awaiting review</div>
+    </div>
+  </div>
+
+  <h3>Pending College Registrations</h3>
+
+  <table id="collegeTable">
+    <thead>
+      <tr>
+        <th>College Code</th>
+        <th>College Name</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+<script>
+/*
+  IMPORTANT:
+  Replace this with your deployed Apps Script web app URL if different.
+  You already shared: https://script.google.com/macros/s/AKfycbxNNqR2GwBzWRIkvEJkDvPRtDV2NH8hyIVD4XJg7rFdhZY6Fbia7yrnQHZenW2diAmFkQ/exec
+*/
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxL1nVKOtNdEm9sJzZ7PZEX8udUhg0P0LEJDOLsEfHgux7Q3qE-YFw1D-9_c_sBDp4Xsw/exec";
+
+
+/*
+  This dashboard uses only these existing backend endpoints:
+    GET ?action=getDashboardSummary        -> totals
+    GET ?action=getAllColleges             -> list of colleges
+    GET ?action=updateCollegeStatus&college_code=CODE&status=Approved|Deleted -> update status
+  (No change to backend required)
+*/
+
+async function loadSummaryAndList() {
+  try {
+    // 1) fetch totals (uses getDashboardSummary in your backend)
+    const sRes = await fetch(`${SCRIPT_URL}?action=getDashboardData`);
+
+    const sJson = await sRes.json();
+    // Your backend returns JSON like { success: true, data: { totalColleges, totalFeedback, pendingApprovals } }
+    const sData = (sJson && sJson.data) || {};
+    document.getElementById('totalColleges').textContent = sData.totalColleges || 0;
+    document.getElementById('totalFeedback').textContent = sData.totalFeedback || 0;
+    document.getElementById('pendingApprovals').textContent = sData.pendingApprovals || 0;
+
+    // 2) fetch full college list (uses getAllColleges)
+    const cRes = await fetch(`${SCRIPT_URL}?action=getAllColleges`);
+    const cJson = await cRes.json();
+    const colleges = Array.isArray(cJson.data) ? cJson.data : [];
+
+    // Fill table with pending colleges first (status === 'Pending' case-insensitive)
+    const tbody = document.querySelector('#collegeTable tbody');
+    tbody.innerHTML = '';
+    colleges.forEach(c => {
+      // normalize keys that might be present
+      const code = (c['College_Code'] || c['college_code'] || c['CollegeCode'] || '').toString();
+      const name = (c['College_Name'] || c['college_name'] || c['collegeName'] || '').toString();
+      const email = (c['Email'] || c['email'] || '').toString();
+      const status = (c['Status'] || c['status'] || '').toString();
+
+      // Create table row for all colleges but mostly for Pending show actions
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${escapeHtml(code)}</td>
+        <td>${escapeHtml(name)}</td>
+        <td>${escapeHtml(email)}</td>
+        <td>${escapeHtml(status)}</td>
+        <td>
+          ${status.trim().toLowerCase() === 'pending'
+            ? `<button class="approve" onclick="approveCollege('${encodeURIComponent(code)}')">Approve</button>
+               <button class="reject" onclick="rejectCollege('${encodeURIComponent(code)}')">Reject</button>`
+            : '-' }
+        </td>`;
+      tbody.appendChild(tr);
+    });
+
+  } catch (err) {
+    console.error(err);
+    alert('Error loading dashboard');
+  }
+}
+
+function escapeHtml(s){ if(!s) return ''; return String(s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+
+/* Approve: set Status -> Approved using updateCollegeStatus */
+async function approveCollege(encodedCode) {
+  const code = decodeURIComponent(encodedCode || '');
+  if (!confirm(`Approve college ${code}?`)) return;
+  try {
+    const res = await fetch(`${SCRIPT_URL}?action=updateCollegeStatus&college_code=${encodeURIComponent(code)}&status=Approved`);
+    const j = await res.json();
+    if (j && j.success) {
+      alert((j.data && j.data.message) || 'Approved');
+    } else {
+      alert((j && j.message) || 'Failed to approve');
+    }
+    // refresh UI
+    await loadSummaryAndList();
+  } catch (err) {
+    console.error(err);
+    alert('Error approving college');
+  }
+}
+
+/* Reject/Delete: set Status -> Deleted (or Rejected) using updateCollegeStatus */
+async function rejectCollege(encodedCode) {
+  const code = decodeURIComponent(encodedCode || '');
+  if (!confirm(`Reject (delete) college ${code}? This will mark it as Deleted.`)) return;
+  try {
+    const res = await fetch(`${SCRIPT_URL}?action=updateCollegeStatus&college_code=${encodeURIComponent(code)}&status=Deleted`);
+    const j = await res.json();
+    if (j && j.success) {
+      alert((j.data && j.data.message) || 'Deleted/Rejected');
+    } else {
+      alert((j && j.message) || 'Failed to delete');
+    }
+    await loadSummaryAndList();
+  } catch (err) {
+    console.error(err);
+    alert('Error deleting college');
+  }
+}
+
+/* Run on load */
+loadSummaryAndList();
+</script>
+</body>
+</html>
